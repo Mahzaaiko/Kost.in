@@ -556,37 +556,27 @@
         {{-- Di dalam falling-leaves-wrapper agar animasi daun tetap mengalir sampai footer akhir --}}
         <footer class="relative z-10 bg-[#285F40] text-stone-200 -mt-[1px]">
             <div class="relative z-30 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-12 lg:py-16">
-                <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
+                <div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
                     
                     {{-- Brand & Deskripsi --}}
-                    <div class="sm:col-span-2 md:col-span-6">
+                    <div class="max-w-sm">
                         <a href="{{ route('pengguna.beranda') }}" class="inline-flex items-center gap-2.5">
                             <img src="{{ asset('images/logo kost.in.svg') }}" alt="Kost.in" class="h-8 w-auto object-contain">
                             <span class="text-xl font-black tracking-tight text-white">Kost<span class="text-[#B8694C]">.in</span></span>
                         </a>
-                        <p class="mt-4 max-w-sm text-sm leading-relaxed text-emerald-100/85 font-medium">
+                        <p class="mt-4 text-sm leading-relaxed text-emerald-100/85 font-medium">
                             Bantu kamu nemuin kost yang nyaman dan aman di sekitar kampus SV IPB, Bogor.
                         </p>
                     </div>
 
-                    {{-- Menu Navigasi --}}
-                    <div class="md:col-span-3">
+                    {{-- Menu Navigasi (Pojok Kanan, teks tetap rata kiri) --}}
+                    <div class="text-left sm:min-w-[160px]">
                         <h3 class="text-xs font-black uppercase tracking-widest text-emerald-200">Menu</h3>
                         <ul class="mt-4 space-y-2.5 text-sm font-semibold text-emerald-100/85">
                             <li><a href="{{ route('pengguna.beranda') }}" class="transition hover:text-white">Beranda</a></li>
                             <li><a href="#tentang" class="transition hover:text-white">Tentang</a></li>
                             <li><a href="#peta" class="transition hover:text-white">Peta</a></li>
                             <li><a href="{{ route('pengguna.jelajahKos') }}" class="transition hover:text-white">Jelajah Kost</a></li>
-                        </ul>
-                    </div>
-
-                    {{-- Info Kampus --}}
-                    <div class="md:col-span-3">
-                        <h3 class="text-xs font-black uppercase tracking-widest text-emerald-200">Kampus</h3>
-                        <ul class="mt-4 space-y-2.5 text-sm font-medium text-emerald-100/85">
-                            <li>Sekolah Vokasi IPB University</li>
-                            <li>Kota Bogor, Jawa Barat</li>
-                            <li class="pt-1 text-xs text-emerald-300">100% Gratis Tanpa Biaya Admin</li>
                         </ul>
                     </div>
 
