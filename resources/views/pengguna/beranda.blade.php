@@ -8,8 +8,7 @@
     <style>
         html { scroll-padding-top: 88px; }
 
-        #hero-lottie-container svg,
-        #leaves-lottie-container svg {
+        #hero-lottie-container svg {
             width: 100% !important;
             height: 100% !important;
             display: block !important;
@@ -39,29 +38,9 @@
             0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
             50%      { transform: translate3d(2px, -4px, 0) rotate(10deg); }
         }
-        @keyframes mLeafFallTop {
-            0%   { transform: translate3d(0, -40px, 0); opacity: 0; }
-            10%  { opacity: 0.92; }
-            88%  { opacity: 0.92; }
-            100% { transform: translate3d(0, 540px, 0); opacity: 0; }
-        }
-        @keyframes mLeafFallBottom {
-            0%   { transform: translate3d(0, -40px, 0); opacity: 0; }
-            10%  { opacity: 0.92; }
-            90%  { opacity: 0.92; }
-            100% { transform: translate3d(0, 860px, 0); opacity: 0; }
-        }
-        @keyframes mLeafSway {
-            0%, 100% { transform: translateX(-12px) rotate(-18deg); }
-            50%      { transform: translateX(14px) rotate(22deg); }
-        }
-
         .m-cloud { will-change: transform; animation: mCloudDrift linear infinite; }
         .m-hero-map { will-change: transform; animation: mHeroMapFloat 4.6s ease-in-out infinite; }
         .m-hero-leaf { will-change: transform; animation: mHeroLeafSway 3.6s ease-in-out infinite; }
-        .m-fall-top { will-change: transform, opacity; animation: mLeafFallTop linear infinite; }
-        .m-fall-bottom { will-change: transform, opacity; animation: mLeafFallBottom linear infinite; }
-        .m-sway { display: block; will-change: transform; animation: mLeafSway ease-in-out infinite; }
 
         /* ================= 4 CARDS INTERACTIVE TILTED FAN ANIMATION (PERSIS GAMBAR 8 FIGMA) ================= */
         .fanned-deck {
@@ -148,9 +127,9 @@
 @section('content')
     @php
         $warnaBadge = [
-            'Putri'  => 'bg-pink-50 text-pink-700 border-pink-200',
-            'Putra'  => 'bg-blue-50 text-blue-700 border-blue-200',
-            'Campur' => 'bg-purple-50 text-purple-700 border-purple-200',
+            'Putri'  => 'bg-pink-50 text-pink-600 border-pink-300',
+            'Putra'  => 'bg-emerald-50 text-emerald-600 border-emerald-300',
+            'Campur' => 'bg-blue-50 text-blue-600 border-blue-300',
         ];
 
         $labelBadge = [
@@ -263,47 +242,8 @@
 
     </section>
 
-    {{-- ================= WRAPPER DENGAN ANIMASI DAUN JATUH (landing 4.json) ================= --}}
-    {{-- Posisi daun di atas kartu & teks (z-20) sehingga tidak hilang di belakang kartu --}}
-    <div id="falling-leaves-wrapper" class="relative overflow-hidden bg-[#DDEDC4] -mt-1 sm:-mt-2">
-        
-        {{-- Animasi Lottie Daun Jatuh murni dari landing 4.json (Aktif di Tablet & Desktop) --}}
-        <div id="leaves-lottie-container" class="hidden md:block pointer-events-none absolute inset-0 overflow-hidden z-20" aria-hidden="true"></div>
-
-        {{-- Animasi Daun Jatuh Proporsional Khusus Mobile (Menggunakan aset asli daun_1.svg & daun_2.svg agar tidak terpotong rasio layar HP) --}}
-        <div id="mobile-falling-leaves" class="md:hidden pointer-events-none absolute inset-0 overflow-hidden z-20" aria-hidden="true">
-            {{-- Zona Atas: Seksi Tentang Kost.in --}}
-            <div class="absolute inset-x-0 top-0 h-[540px] overflow-hidden">
-                <div class="m-fall-top absolute left-[7%] top-0" style="animation-duration: 11s; animation-delay: -2s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.4s;">
-                </div>
-                <div class="m-fall-top absolute left-[31%] top-0" style="animation-duration: 13.5s; animation-delay: -7.5s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-4.5 h-4.5" style="animation-duration: 4.1s; animation-delay: -1.2s;">
-                </div>
-                <div class="m-fall-top absolute left-[64%] top-0" style="animation-duration: 12s; animation-delay: -4.8s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-4 h-4" style="animation-duration: 3.8s; animation-delay: -2.1s;">
-                </div>
-                <div class="m-fall-top absolute left-[86%] top-0" style="animation-duration: 10.5s; animation-delay: -9s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.2s; animation-delay: -0.6s;">
-                </div>
-            </div>
-
-            {{-- Zona Bawah: Seksi Peta Timbul, Pepohonan, hingga Footer --}}
-            <div class="absolute inset-x-0 bottom-0 h-[860px] overflow-hidden">
-                <div class="m-fall-bottom absolute left-[8%] top-0" style="animation-duration: 13s; animation-delay: -3s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.9s;">
-                </div>
-                <div class="m-fall-bottom absolute left-[28%] top-0" style="animation-duration: 15s; animation-delay: -10s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-4.5 h-4.5" style="animation-duration: 4.3s; animation-delay: -1.8s;">
-                </div>
-                <div class="m-fall-bottom absolute left-[58%] top-0" style="animation-duration: 12.5s; animation-delay: -6.2s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-4 h-4" style="animation-duration: 3.5s; animation-delay: -2.4s;">
-                </div>
-                <div class="m-fall-bottom absolute left-[84%] top-0" style="animation-duration: 14s; animation-delay: -1.5s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.7s; animation-delay: -0.9s;">
-                </div>
-            </div>
-        </div>
+    {{-- ================= WRAPPER KONTEN UTAMA (TENTANG, KOS POPULER, PETA, FOOTER) ================= --}}
+    <div class="relative overflow-hidden bg-[#DDEDC4] -mt-1 sm:-mt-2">
 
         {{-- ================= SECTION 2: TENTANG KOST.IN (#DDEDC4) ================= --}}
         <section id="tentang" class="relative bg-[#DDEDC4] pt-6 pb-0 sm:pt-12 lg:pt-16">
@@ -563,18 +503,18 @@
                             Pantau sebaran kost dari area SV IPB, lalu pilih sendiri hunian yang paling nyaman dan pas buatmu.
                         </p>
 
-                        {{-- Legenda Kategori --}}
+                        {{-- Legenda Kategori (Seragam dengan warna pin & chip di Jelajah Kos) --}}
                         <div class="mt-4 sm:mt-7 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-[#163A27]">
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#EC4899] shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-pink-400 shadow-sm"></span>
                                 <span>Putri</span>
                             </span>
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#3B82F6] shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500 shadow-sm"></span>
                                 <span>Putra</span>
                             </span>
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#A855F7] shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-blue-500 shadow-sm"></span>
                                 <span>Campur</span>
                             </span>
                         </div>
@@ -696,22 +636,7 @@
             }
         }
 
-        // 2. Inisialisasi Bodymovin Lottie Daun Jatuh (landing 4.json untuk Tablet & Desktop)
-        const leavesContainer = document.getElementById('leaves-lottie-container');
-        if (leavesContainer && typeof lottie !== 'undefined') {
-            lottie.loadAnimation({
-                container: leavesContainer,
-                renderer: 'svg',
-                loop: true,
-                autoplay: true,
-                path: "{{ asset('images/landing 4.json') }}",
-                rendererSettings: {
-                    preserveAspectRatio: 'xMidYMin slice'
-                }
-            });
-        }
-
-        // 3. Sinkronisasi Indikator Dots Carousel Mobile (4 Card Tentang & Kos Populer)
+        // 2. Sinkronisasi Indikator Dots Carousel Mobile (4 Card Tentang & Kos Populer)
         function bindCarouselDots(trackId, dotsId, activeClass, inactiveClass) {
             const track = document.getElementById(trackId);
             const dotsWrap = document.getElementById(dotsId);

@@ -308,7 +308,7 @@
             </button>
         </div>
 
-        <div id="panel-kanan-scroll" data-lenis-scroll class="scroll-thin flex-1 overflow-y-auto">
+        <div id="panel-kanan-scroll" data-lenis-scroll class="scroll-thin min-h-0 flex-1 overflow-y-auto">
             <div data-lenis-content class="flex min-h-full flex-col">
                 <div id="detail-kosong" class="flex flex-1 min-h-[260px] items-center justify-center p-8 text-center text-xs text-stone-500">
                     Pilih kos di daftar atau di peta untuk melihat detailnya.
@@ -359,17 +359,18 @@
                             <div class="flex justify-between gap-4"><dt class="text-stone-500">Minimal sewa</dt><dd id="d-periode" class="font-semibold text-stone-800"></dd></div>
                             <div class="flex justify-between gap-4"><dt class="text-stone-500">No. telepon</dt><dd id="d-telepon" class="font-semibold text-stone-800"></dd></div>
                         </dl>
-
-                        <div class="mt-4">
-                            <button type="button" id="d-rute" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#B8694C] bg-[#B8694C] py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#955844]">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                                <span id="d-rute-teks">Lihat Rute</span>
-                            </button>
-                            <p id="d-rute-info" class="mt-1.5 hidden text-center text-[11px] text-stone-500"></p>
-                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+
+        {{-- Footer Aksi Sticky (Selalu Terlihat di Bawah Panel Detail Kos Tanpa Perlu Scroll) --}}
+        <div id="panel-kanan-footer" class="hidden shrink-0 border-t border-stone-100 bg-white/95 px-4 py-3 backdrop-blur-sm">
+            <p id="d-rute-info" class="mb-2 hidden rounded-xl bg-[#fbf5f3] px-3 py-1.5 text-center text-[11px] font-semibold text-[#B8694C]"></p>
+            <button type="button" id="d-rute" class="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#B8694C] bg-[#B8694C] py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#955844] active:scale-[0.99]">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                <span id="d-rute-teks">Lihat Rute</span>
+            </button>
         </div>
     </aside>
 
@@ -1568,6 +1569,7 @@
         function tampilkanDetail() {
             const k = cariKos(state.terpilih);
             $('detail').classList.toggle('hidden', !k);
+            $('panel-kanan-footer').classList.toggle('hidden', !k);
             $('detail-kosong').classList.toggle('hidden', !!k);
             if (!k) return;
 
