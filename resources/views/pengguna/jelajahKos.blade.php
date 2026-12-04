@@ -739,6 +739,7 @@
         const URL_RUTE = id => @json(url('/api/kos')) + '/' + id + '/rute';
         const URL_JANGKAUAN = @json(route('api.peta.jangkauan'));
         const URL_JALAN = @json(route('api.peta.jaringanJalan'));
+        const URL_PIN_KAMPUS = @json(asset('images/' . rawurlencode('pin kampus.svg')));
         const WARNA = { 'Putri': '#f472b6', 'Putra': '#10b981', 'Campur': '#3b82f6' };
         const BADGE = {
             'Putri':  'border-pink-300 text-pink-600 bg-pink-50',
@@ -936,30 +937,14 @@
             }
         }
 
-        // Marker Kampus SV IPB (Identitas Resmi IPB Navy #21338A + Aksen Magenta Khas Sekolah Vokasi #E5007D)
+        // Marker Kampus SV IPB (Menggunakan aset public/images/pin kampus.svg + Label Mikro SV IPB)
         L.marker([KAMPUS.lat, KAMPUS.lng], {
             icon: L.divIcon({
                 className: '',
-                html: '<div style="position:relative;width:38px;height:46px;transform:translate(-50%,-100%);pointer-events:auto">' +
-                      '<span class="kampus-pin-pulse" style="position:absolute;left:50%;bottom:0;width:16px;height:16px;border-radius:999px;background:rgba(33,51,138,0.28);pointer-events:none"></span>' +
-                      '<svg width="38" height="46" viewBox="0 0 38 46" fill="none" style="position:relative;z-index:2;filter:drop-shadow(0 4px 8px rgba(33,51,138,0.34));display:block">' +
-                        // Pin Teardrop IPB Navy + Border Putih
-                        '<path d="M19 1.5C9.89 1.5 2.5 8.89 2.5 18C2.5 29.4 16.58 41.72 18.24 43.12C18.68 43.48 19.32 43.48 19.76 43.12C21.42 41.72 35.5 29.4 35.5 18C35.5 8.89 28.11 1.5 19 1.5Z" fill="#21338A" stroke="#FFFFFF" stroke-width="2.4"/>' +
-                        // Cincin Aksen Magenta Khas Sekolah Vokasi IPB
-                        '<circle cx="19" cy="17.5" r="11.4" fill="#21338A" stroke="#E5007D" stroke-width="2.2"/>' +
-                        // Lambang Tunas 5 Daun & Buku Terbuka Khas IPB (Vektor Tajam)
-                        '<path d="M19 9.2C17.4 10.7 17.4 13.1 19 14.5C20.6 13.1 20.6 10.7 19 9.2Z" fill="#FFFFFF"/>' +
-                        '<path d="M18.4 15.1C16.2 13.2 13.4 13.4 12.6 14.6C14 16.5 16.6 16.8 18.4 15.1Z" fill="#FFFFFF"/>' +
-                        '<path d="M19.6 15.1C21.8 13.2 24.6 13.4 25.4 14.6C24 16.5 21.4 16.8 19.6 15.1Z" fill="#FFFFFF"/>' +
-                        '<path d="M18.3 18.7C15.9 17.3 13.4 17.7 12.8 19.1C14.3 20.8 16.9 20.6 18.3 18.7Z" fill="#FFFFFF"/>' +
-                        '<path d="M19.7 18.7C22.1 17.3 24.6 17.7 25.2 19.1C23.7 20.8 21.1 20.6 19.7 18.7Z" fill="#FFFFFF"/>' +
-                        '<path d="M19 14.4V22.4M17.1 19.8V22.2M20.9 19.8V22.2" stroke="#FFFFFF" stroke-width="1.25" stroke-linecap="round"/>' +
-                        '<path d="M13.5 23.6C15.4 22.7 17.3 22.9 19 24.3C20.7 22.9 22.6 22.7 24.5 23.6" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
-                      '</svg>' +
-                      '<span style="position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,0.96);color:#21338A;font:800 9px/1 \'Plus Jakarta Sans\',sans-serif;letter-spacing:0.04em;padding:2.5px 6.5px 2.5px 5px;border-radius:999px;border:1px solid rgba(33,51,138,0.22);box-shadow:0 1px 4px rgba(33,51,138,0.16);white-space:nowrap">' +
-                        '<span style="width:2.5px;height:8px;border-radius:99px;background:#E5007D;display:inline-block"></span>' +
-                        '<span>SV IPB</span>' +
-                      '</span>' +
+                html: '<div style="position:relative;width:40px;height:45px;transform:translate(-50%,-100%);pointer-events:auto">' +
+                      '<span class="kampus-pin-pulse" style="position:absolute;left:50%;bottom:0;width:16px;height:16px;border-radius:999px;background:rgba(16,16,120,0.26);pointer-events:none"></span>' +
+                      '<img src="' + URL_PIN_KAMPUS + '" alt="Kampus SV IPB" style="position:relative;z-index:2;width:40px;height:49px;display:block;filter:drop-shadow(0 4px 8px rgba(16,16,120,0.28));pointer-events:none">' +
+                      '<span style="position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;background:rgba(255,255,255,0.96);color:#101078;font:800 9px/1 \'Plus Jakarta Sans\',sans-serif;letter-spacing:0.04em;padding:2.5px 7px;border-radius:999px;border:1px solid rgba(16,16,120,0.22);box-shadow:0 1px 4px rgba(16,16,120,0.16);white-space:nowrap">SV IPB</span>' +
                       '</div>',
                 iconSize: [0, 0]
             }),
