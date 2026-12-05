@@ -138,26 +138,7 @@
                     <ul class="space-y-3">
                         <li>
                             <label class="flex cursor-pointer items-center gap-2 font-bold text-stone-800">
-                                <input type="checkbox" data-layer="kos" checked class="h-3.5 w-3.5 accent-[#B8694C]">Kos
-                            </label>
-                            <div data-legenda="kos" class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 pl-5">
-                                <span class="flex items-center gap-1.5 font-medium"><span class="h-2.5 w-2.5 rounded-full bg-pink-400"></span>Putri</span>
-                                <span class="flex items-center gap-1.5 font-medium"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>Putra</span>
-                                <span class="flex items-center gap-1.5 font-medium"><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>Campur</span>
-                            </div>
-                        </li>
-                        <li>
-                            <label class="flex cursor-pointer items-center gap-2 font-bold text-stone-800">
-                                <input type="checkbox" data-layer="area" checked class="h-3.5 w-3.5 accent-[#B8694C]">Area jarak jalan kaki
-                            </label>
-                            <div data-legenda="area" class="mt-1.5 pl-5">
-                                <div class="flex items-center gap-1.5"><span class="h-2.5 w-4 rounded-sm border-2 border-[#B8694C] bg-[#B8694C]/10"></span><span id="leg-area">Geser slider jarak untuk melihat area.</span></div>
-                                <p class="mt-1 text-[11px] leading-snug text-stone-500">Area yang bisa dicapai dari kampus lewat jalan.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <label class="flex cursor-pointer items-center gap-2 font-bold text-stone-800">
-                                <input type="checkbox" data-layer="buffer" class="h-3.5 w-3.5 accent-[#B8694C]">Lingkaran garis lurus
+                                <input type="checkbox" data-layer="buffer" class="h-3.5 w-3.5 accent-[#B8694C]">Radius garis lurus
                             </label>
                             <div data-legenda="buffer" class="mt-1.5 hidden pl-5">
                                 <div class="flex items-center gap-1.5 font-medium"><span class="h-2.5 w-4 rounded-full border-2 border-dashed border-[#B8694C]"></span>Radius dari kampus</div>
@@ -166,18 +147,10 @@
                         </li>
                         <li>
                             <label class="flex cursor-pointer items-center gap-2 font-bold text-stone-800">
-                                <input type="checkbox" data-layer="jangkauan" class="h-3.5 w-3.5 accent-[#B8694C]">Pita waktu jalan kaki
+                                <input type="checkbox" data-layer="jangkauan" class="h-3.5 w-3.5 accent-[#B8694C]">Jangkauan jalan kaki
                             </label>
                             <div data-legenda="jangkauan" class="mt-1.5 hidden pl-5">
                                 <div id="leg-jangkauan" class="text-stone-500">Memuat...</div>
-                            </div>
-                        </li>
-                        <li>
-                            <label class="flex cursor-pointer items-center gap-2 font-bold text-stone-800">
-                                <input type="checkbox" data-layer="jalan" class="h-3.5 w-3.5 accent-[#B8694C]">Jaringan jalan
-                            </label>
-                            <div data-legenda="jalan" class="mt-1.5 hidden pl-5">
-                                <div id="leg-jalan" class="text-stone-500">Memuat...</div>
                             </div>
                         </li>
                         <li class="flex items-center gap-2 border-t border-stone-200 pt-2 font-medium">
@@ -191,8 +164,8 @@
         <div id="chip-tipe" class="flex items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 p-1 shadow-lg backdrop-blur-md">
             <button type="button" data-tipe="Semua" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#B8694C] bg-[#B8694C] px-3 py-1 text-xs font-semibold text-white shadow-2xs transition"><span class="h-2 w-2 rounded-full bg-white chip-dot"></span>Semua</button>
             <button type="button" data-tipe="Putri" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-pink-400"></span>Kost Putri</button>
-            <button type="button" data-tipe="Putra" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>Kost Putra</button>
-            <button type="button" data-tipe="Campur" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>Campur</button>
+            <button type="button" data-tipe="Putra" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>Kost Putra</button>
+            <button type="button" data-tipe="Campur" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-purple-500"></span>Campur</button>
         </div>
     </div>
 
@@ -248,8 +221,8 @@
                         <ul class="dd-menu absolute z-30 mt-1.5 hidden w-full overflow-hidden rounded-xl border border-stone-200 bg-white py-1 shadow-lg" role="listbox">
                             <li class="dd-opt flex cursor-pointer items-center justify-between px-3 py-2 text-xs transition-colors" data-value="Semua" data-label="Semua Tipe" role="option"><span class="flex items-center gap-2"><span class="dd-dot h-2 w-2 rounded-full bg-[#B8694C]"></span>Semua Tipe</span><svg class="dd-check hidden h-3.5 w-3.5 text-[#B8694C]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></li>
                             <li class="dd-opt flex cursor-pointer items-center justify-between px-3 py-2 text-xs transition-colors" data-value="Putri" data-label="Kos Putri" role="option"><span class="flex items-center gap-2"><span class="dd-dot h-2 w-2 rounded-full bg-pink-400"></span>Kos Putri</span><svg class="dd-check hidden h-3.5 w-3.5 text-[#B8694C]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></li>
-                            <li class="dd-opt flex cursor-pointer items-center justify-between px-3 py-2 text-xs transition-colors" data-value="Putra" data-label="Kos Putra" role="option"><span class="flex items-center gap-2"><span class="dd-dot h-2 w-2 rounded-full bg-emerald-500"></span>Kos Putra</span><svg class="dd-check hidden h-3.5 w-3.5 text-[#B8694C]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></li>
-                            <li class="dd-opt flex cursor-pointer items-center justify-between px-3 py-2 text-xs transition-colors" data-value="Campur" data-label="Kos Campur" role="option"><span class="flex items-center gap-2"><span class="dd-dot h-2 w-2 rounded-full bg-blue-500"></span>Kos Campur</span><svg class="dd-check hidden h-3.5 w-3.5 text-[#B8694C]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></li>
+                            <li class="dd-opt flex cursor-pointer items-center justify-between px-3 py-2 text-xs transition-colors" data-value="Putra" data-label="Kos Putra" role="option"><span class="flex items-center gap-2"><span class="dd-dot h-2 w-2 rounded-full bg-blue-500"></span>Kos Putra</span><svg class="dd-check hidden h-3.5 w-3.5 text-[#B8694C]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></li>
+                            <li class="dd-opt flex cursor-pointer items-center justify-between px-3 py-2 text-xs transition-colors" data-value="Campur" data-label="Kos Campur" role="option"><span class="flex items-center gap-2"><span class="dd-dot h-2 w-2 rounded-full bg-purple-500"></span>Kos Campur</span><svg class="dd-check hidden h-3.5 w-3.5 text-[#B8694C]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></li>
                         </ul>
                     </div>
                 </div>
@@ -415,8 +388,8 @@
         <div id="m-chip-tipe" class="pointer-events-auto no-scrollbar mt-2 flex items-center gap-1.5 overflow-x-auto pb-1">
             <button type="button" data-tipe="Semua" class="m-chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#B8694C] bg-[#B8694C] px-3 py-1 text-[11px] font-bold text-white shadow-md backdrop-blur-md transition active:scale-95"><span class="h-2 w-2 rounded-full bg-current opacity-80"></span>Semua</button>
             <button type="button" data-tipe="Putri" class="m-chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-[11px] font-bold text-stone-700 shadow-md backdrop-blur-md transition active:scale-95"><span class="h-2 w-2 rounded-full bg-pink-400"></span>Putri</button>
-            <button type="button" data-tipe="Putra" class="m-chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-[11px] font-bold text-stone-700 shadow-md backdrop-blur-md transition active:scale-95"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Putra</button>
-            <button type="button" data-tipe="Campur" class="m-chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-[11px] font-bold text-stone-700 shadow-md backdrop-blur-md transition active:scale-95"><span class="h-2 w-2 rounded-full bg-blue-500"></span>Campur</button>
+            <button type="button" data-tipe="Putra" class="m-chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-[11px] font-bold text-stone-700 shadow-md backdrop-blur-md transition active:scale-95"><span class="h-2 w-2 rounded-full bg-blue-500"></span>Putra</button>
+            <button type="button" data-tipe="Campur" class="m-chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-[11px] font-bold text-stone-700 shadow-md backdrop-blur-md transition active:scale-95"><span class="h-2 w-2 rounded-full bg-purple-500"></span>Campur</button>
         </div>
     </div>
 
@@ -612,8 +585,8 @@
                         <div id="m-filter-tipe" class="mt-2.5 grid grid-cols-2 gap-2">
                             <button type="button" data-tipe="Semua" class="m-tipe-opt flex items-center justify-center gap-1.5 rounded-xl border border-[#B8694C] bg-[#B8694C] py-2 text-xs font-bold text-white transition">Semua Tipe</button>
                             <button type="button" data-tipe="Putri" class="m-tipe-opt flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white py-2 text-xs font-bold text-stone-700 transition"><span class="h-2 w-2 rounded-full bg-pink-400"></span>Kos Putri</button>
-                            <button type="button" data-tipe="Putra" class="m-tipe-opt flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white py-2 text-xs font-bold text-stone-700 transition"><span class="h-2 w-2 rounded-full bg-emerald-500"></span>Kos Putra</button>
-                            <button type="button" data-tipe="Campur" class="m-tipe-opt flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white py-2 text-xs font-bold text-stone-700 transition"><span class="h-2 w-2 rounded-full bg-blue-500"></span>Campur</button>
+                            <button type="button" data-tipe="Putra" class="m-tipe-opt flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white py-2 text-xs font-bold text-stone-700 transition"><span class="h-2 w-2 rounded-full bg-blue-500"></span>Kos Putra</button>
+                            <button type="button" data-tipe="Campur" class="m-tipe-opt flex items-center justify-center gap-1.5 rounded-xl border border-stone-200 bg-white py-2 text-xs font-bold text-stone-700 transition"><span class="h-2 w-2 rounded-full bg-purple-500"></span>Campur</button>
                         </div>
                     </div>
 
@@ -659,20 +632,6 @@
             <ul class="space-y-3 text-xs text-stone-700">
                 <li class="flex items-center justify-between rounded-2xl border border-stone-200/80 px-3.5 py-2.5">
                     <div>
-                        <p class="font-bold text-stone-900">Titik Lokasi Kos</p>
-                        <p class="mt-0.5 text-[11px] text-stone-500">Putri (Pink) · Putra (Hijau) · Campur (Biru)</p>
-                    </div>
-                    <input type="checkbox" data-m-layer="kos" checked class="h-4 w-4 accent-[#B8694C]">
-                </li>
-                <li class="flex items-center justify-between rounded-2xl border border-stone-200/80 px-3.5 py-2.5">
-                    <div>
-                        <p class="font-bold text-stone-900">Area Jarak Jalan Kaki</p>
-                        <p class="mt-0.5 text-[11px] text-stone-500">Batas jangkauan sesuai filter jarak</p>
-                    </div>
-                    <input type="checkbox" data-m-layer="area" checked class="h-4 w-4 accent-[#B8694C]">
-                </li>
-                <li class="flex items-center justify-between rounded-2xl border border-stone-200/80 px-3.5 py-2.5">
-                    <div>
                         <p class="font-bold text-stone-900">Radius Garis Lurus</p>
                         <p class="mt-0.5 text-[11px] text-stone-500">Pembanding lingkaran jarak udara</p>
                     </div>
@@ -680,17 +639,10 @@
                 </li>
                 <li class="flex items-center justify-between rounded-2xl border border-stone-200/80 px-3.5 py-2.5">
                     <div>
-                        <p class="font-bold text-stone-900">Pita Waktu Jalan Kaki</p>
+                        <p class="font-bold text-stone-900">Jangkauan Jalan Kaki</p>
                         <p class="mt-0.5 text-[11px] text-stone-500">Zona waktu tempuh dari Kampus SV IPB</p>
                     </div>
                     <input type="checkbox" data-m-layer="jangkauan" class="h-4 w-4 accent-[#B8694C]">
-                </li>
-                <li class="flex items-center justify-between rounded-2xl border border-stone-200/80 px-3.5 py-2.5">
-                    <div>
-                        <p class="font-bold text-stone-900">Jaringan Jalan & Gang</p>
-                        <p class="mt-0.5 text-[11px] text-stone-500">Jalur OSM dan gang hasil survei</p>
-                    </div>
-                    <input type="checkbox" data-m-layer="jalan" class="h-4 w-4 accent-[#B8694C]">
                 </li>
             </ul>
         </div>
@@ -738,13 +690,12 @@
         const URL_DILIHAT = id => @json(url('/api/kos')) + '/' + id + '/dilihat';
         const URL_RUTE = id => @json(url('/api/kos')) + '/' + id + '/rute';
         const URL_JANGKAUAN = @json(route('api.peta.jangkauan'));
-        const URL_JALAN = @json(route('api.peta.jaringanJalan'));
         const URL_PIN_KAMPUS = @json(asset('images/' . rawurlencode('pin kampus.svg')));
-        const WARNA = { 'Putri': '#f472b6', 'Putra': '#10b981', 'Campur': '#3b82f6' };
+        const WARNA = { 'Putri': '#f472b6', 'Putra': '#3b82f6', 'Campur': '#a855f7' };
         const BADGE = {
             'Putri':  'border-pink-300 text-pink-600 bg-pink-50',
-            'Putra':  'border-emerald-300 text-emerald-600 bg-emerald-50',
-            'Campur': 'border-blue-300 text-blue-600 bg-blue-50'
+            'Putra':  'border-blue-300 text-blue-600 bg-blue-50',
+            'Campur': 'border-purple-300 text-purple-600 bg-purple-50'
         };
         const COKLAT = '#B8694C';
         const RING_KM = [1, 3, 5, 10].filter(km => km <= JARAK_MAKS);
@@ -819,7 +770,6 @@
 
         // Urutan tumpukan layer
         map.createPane('jangkauan').style.zIndex = 350;
-        map.createPane('jalan').style.zIndex = 360;
 
         // Layer: lingkaran garis lurus (pembanding)
         const layerBuffer = L.layerGroup();
@@ -827,7 +777,7 @@
             return L.marker([KAMPUS.lat + (km * 1000) / 111320, KAMPUS.lng], {
                 icon: L.divIcon({
                     className: '',
-                    html: '<span style="display:inline-block;transform:translate(-50%,-50%);background:#fff;color:#955844;font:700 12px/1 \'Plus Jakarta Sans\',sans-serif;padding:5px 9px;border-radius:8px;border:1px solid #ead9d2;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:nowrap">' + kmTeks(km) + ' garis lurus</span>',
+                    html: '<span style="display:inline-block;transform:translate(-50%,-50%);background:#fff;color:#955844;font:700 12px/1 \'Plus Jakarta Sans\',sans-serif;padding:5px 9px;border-radius:8px;border:1px solid #ead9d2;box-shadow:0 1px 3px rgba(0,0,0,.12);white-space:nowrap">' + kmTeks(km) + '</span>',
                     iconSize: [0, 0]
                 }),
                 interactive: false, keyboard: false
@@ -845,83 +795,32 @@
             });
         }
 
-        // Layer: area jarak jalan kaki (network buffer)
-        const layerArea = L.layerGroup().addTo(map);
-        let nomorArea = 0;
-        async function gambarArea() {
-            const nomor = ++nomorArea;
-            layerArea.clearLayers();
-            if (state.jarak >= JARAK_MAKS) {
-                $('leg-area').textContent = 'Geser slider jarak untuk melihat area.';
-                return;
-            }
-            $('leg-area').textContent = 'Memuat area ' + kmTeks(state.jarak) + '...';
-            try {
-                const res = await fetch(URL_JANGKAUAN + '?jarak_km=' + state.jarak, { headers: { Accept: 'application/json' } });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                if (nomor !== nomorArea) return;
-                const f = (data.features || [])[0];
-                if (!f) { $('leg-area').textContent = data.alasan || 'Area belum tersedia.'; return; }
-                L.geoJSON(f, {
-                    pane: 'jangkauan', interactive: false,
-                    style: { color: COKLAT, weight: 2, opacity: 0.8, fillColor: COKLAT, fillOpacity: 0.08 }
-                }).addTo(layerArea);
-                $('leg-area').textContent = kmTeks(state.jarak) + ' lewat jalan · ± ' + f.properties.menit + ' menit';
-            } catch (e) {
-                if (nomor === nomorArea) $('leg-area').textContent = 'Gagal memuat area.';
-                console.error('Gagal memuat area jarak', e);
-            }
-        }
-
         // Layer: jangkauan jalan kaki dari kampus (isochrone)
-        const HIJAU = '#0f766e';
-        const OPASITAS_PITA = 0.1;
+        // Warna per pita: makin dekat kampus makin pekat, supaya beda waktu tempuh terlihat jelas.
+        const WARNA_PITA = ['#115e59', '#0d9488', '#2dd4bf', '#99f6e4'];
+        const OPASITAS_PITA = 0.35;
         const layerJangkauan = L.layerGroup();
         function gambarJangkauan(data) {
-            const pita = (data.features || []).slice().sort((a, b) => b.properties.menit - a.properties.menit);
-            pita.forEach((f, i) => {
-                L.geoJSON(f, {
-                    pane: 'jangkauan', interactive: false,
-                    style: { stroke: i === 0, color: HIJAU, weight: 1, opacity: 0.45, fillColor: HIJAU, fillOpacity: OPASITAS_PITA }
-                }).addTo(layerJangkauan);
-            });
-            if (!pita.length) {
+            const naik = (data.features || []).slice().sort((a, b) => a.properties.menit - b.properties.menit);
+            if (!naik.length) {
                 $('leg-jangkauan').textContent = data.alasan || 'Belum tersedia.';
                 return;
             }
-            const naik = pita.slice().reverse();
+            const warna = i => WARNA_PITA[Math.min(i, WARNA_PITA.length - 1)];
+            // Gambar dari pita terluar agar pita dalam tampil di atasnya.
+            naik.slice().reverse().forEach((f, j) => {
+                const i = naik.length - 1 - j;
+                L.geoJSON(f, {
+                    pane: 'jangkauan', interactive: false,
+                    style: { color: warna(i), weight: 1.5, opacity: 0.9, fillColor: warna(i), fillOpacity: OPASITAS_PITA }
+                }).addTo(layerJangkauan);
+            });
             $('leg-jangkauan').innerHTML =
-                '<div class="flex overflow-hidden rounded">' + naik.map((f, i) => {
-                    const pekat = 1 - Math.pow(1 - OPASITAS_PITA, naik.length - i);
-                    return '<span class="h-2.5 flex-1" style="background:rgba(15,118,110,' + pekat.toFixed(2) + ')"></span>';
-                }).join('') + '</div>' +
+                '<div class="flex overflow-hidden rounded">' + naik.map((f, i) =>
+                    '<span class="h-2.5 flex-1" style="background:' + warna(i) + '"></span>').join('') + '</div>' +
                 '<div class="mt-1 flex text-[11px] text-stone-500">' + naik.map(f =>
                     '<span class="flex-1 text-right">' + f.properties.menit + '</span>').join('') + '</div>' +
                 '<p class="text-[11px] text-stone-500">menit jalan kaki dari kampus</p>';
-        }
-
-        // Layer: jaringan jalan sekitar kampus
-        const GAYA_JALAN = {
-            osm: { color: '#57534e', weight: 1, opacity: 0.45, interactive: false },
-            survei: { color: '#2563eb', weight: 4, opacity: 0.9 }
-        };
-        const layerJalan = L.layerGroup();
-        function gambarJalan(data) {
-            const fitur = data.features || [];
-            fitur.forEach(f => {
-                const garis = L.geoJSON(f, { pane: 'jalan', style: GAYA_JALAN[f.properties.kategori] || GAYA_JALAN.osm });
-                if (f.properties.kategori === 'survei') garis.bindTooltip(esc(f.properties.label));
-                garis.addTo(layerJalan);
-            });
-            const ada = k => fitur.find(f => f.properties.kategori === k);
-            $('leg-jalan').innerHTML = ['osm', 'survei'].map(k => {
-                const f = ada(k);
-                const label = k === 'osm' ? 'Jalan OSM' : 'Gang hasil survei';
-                const g = GAYA_JALAN[k];
-                return '<div class="flex items-center gap-1.5"><span class="w-4 rounded-full" style="height:' + Math.max(2, g.weight) + 'px;background:' + g.color + '"></span>' +
-                    label + (f ? ' · ' + f.properties.panjang_km.toFixed(1).replace('.', ',') + ' km' : ' · belum ada') + '</div>';
-            }).join('');
         }
 
         async function muatLayer(layer, url, gambar) {
@@ -1146,10 +1045,8 @@
         // ---------- Layer Peta Setup (Desktop + Mobile Sync) ----------
         const LAYER = {
             kos: { layer: layerKos },
-            area: { layer: layerArea },
             buffer: { layer: layerBuffer },
-            jangkauan: { layer: layerJangkauan, muat: () => muatLayer(layerJangkauan, URL_JANGKAUAN, gambarJangkauan) },
-            jalan: { layer: layerJalan, muat: () => muatLayer(layerJalan, URL_JALAN, gambarJalan) }
+            jangkauan: { layer: layerJangkauan, muat: () => muatLayer(layerJangkauan, URL_JANGKAUAN, gambarJangkauan) }
         };
 
         function setLayerAktif(key, aktif) {
@@ -1895,7 +1792,6 @@
             state.jarak = +inJarak.value;
             state.fasilitas = [...document.querySelectorAll('.f-fasilitas:checked')].map(c => +c.value);
             gambarBuffer();
-            gambarArea();
             muat({ fit: true });
         }
 
@@ -1976,7 +1872,6 @@
         // Mulai memuat data
         keteranganJarak(JARAK_MAKS);
         gambarBuffer();
-        gambarArea();
         muat({ fit: true, pilih: AWAL_PILIH });
     </script>
 @endpush

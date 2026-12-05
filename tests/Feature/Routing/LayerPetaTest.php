@@ -180,10 +180,11 @@ class LayerPetaTest extends TestCase
         $this->get('/pengguna/jelajah-kos')
             ->assertOk()
             ->assertSee(json_encode(route('api.peta.jangkauan')), false)
-            ->assertSee(json_encode(route('api.peta.jaringanJalan')), false)
             ->assertSee('id="panel-layer"', false)
             ->assertSee('data-layer="jangkauan"', false)
-            ->assertSee('data-layer="area"', false)
+            ->assertSee('data-layer="buffer"', false)
+            ->assertDontSee('data-layer="area"', false)
+            ->assertDontSee('data-layer="jalan"', false)
             ->assertSee('id="f-jarak-ket"', false);
     }
 }

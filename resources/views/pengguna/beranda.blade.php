@@ -138,8 +138,8 @@
     @php
         $warnaBadge = [
             'Putri'  => 'bg-pink-50 text-pink-600 border-pink-300',
-            'Putra'  => 'bg-emerald-50 text-emerald-600 border-emerald-300',
-            'Campur' => 'bg-blue-50 text-blue-600 border-blue-300',
+            'Putra'  => 'bg-blue-50 text-blue-600 border-blue-300',
+            'Campur' => 'bg-purple-50 text-purple-600 border-purple-300',
         ];
 
         $labelBadge = [
@@ -523,11 +523,11 @@
                                 <span>Putri</span>
                             </span>
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500 shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-blue-500 shadow-sm"></span>
                                 <span>Putra</span>
                             </span>
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-blue-500 shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-purple-500 shadow-sm"></span>
                                 <span>Campur</span>
                             </span>
                         </div>
