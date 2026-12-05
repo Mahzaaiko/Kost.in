@@ -5,7 +5,7 @@ function shouldPreventLenis(node) {
     if (!node || typeof node.closest !== 'function') return false;
     return Boolean(
         node.closest(
-            '[data-lenis-prevent], .dd-menu, [role="listbox"], [role="dialog"], input[type="range"], #peta, #map-kos, #peta-jaringan, #peta-detail'
+            '[data-lenis-prevent], .dd-menu, [role="listbox"], [role="dialog"], input[type="range"], .leaflet-container, #peta-dasbor, #map-kos, #peta-jaringan, #peta-detail'
         )
     );
 }
@@ -25,15 +25,15 @@ function initLenisSmoothScroll() {
     let rootLenis = null;
     if (!isWindowScrollLocked) {
         rootLenis = new Lenis({
-            lerp: 0.1,
+            lerp: 0.085,
             smoothWheel: true,
-            wheelMultiplier: 1,
+            wheelMultiplier: 0.95,
             touchMultiplier: 1,
             anchors: {
                 offset: -88,
-                duration: 1.15,
+                duration: 1.1,
             },
-            allowNestedScroll: true,
+            allowNestedScroll: false,
             stopInertiaOnNavigate: true,
             respectReducedMotion: false,
             prevent: shouldPreventLenis,

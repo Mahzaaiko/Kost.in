@@ -59,6 +59,16 @@
         #m-filter-panel.sheet-anim {
             transition: height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
+        /* Pulse lembut titik koordinat Kampus SV IPB */
+        @keyframes kampusPulse {
+            0%   { transform: translate(-50%, 50%) scale(0.75); opacity: 0.55; }
+            70%  { transform: translate(-50%, 50%) scale(2.1); opacity: 0; }
+            100% { transform: translate(-50%, 50%) scale(2.1); opacity: 0; }
+        }
+        .kampus-pin-pulse {
+            animation: kampusPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
         #m-map-tools.tools-anim {
             transition: bottom 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
         }
@@ -171,7 +181,7 @@
                             </div>
                         </li>
                         <li class="flex items-center gap-2 border-t border-stone-200 pt-2 font-medium">
-                            <span class="h-2.5 w-2.5 rounded-sm bg-stone-900"></span>Kampus SV IPB
+                            <span class="h-2.5 w-2.5 rounded-full bg-[#21338A] ring-2 ring-[#E5007D]/70"></span>Kampus SV IPB
                         </li>
                     </ul>
                 </div>
@@ -180,8 +190,8 @@
 
         <div id="chip-tipe" class="flex items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 p-1 shadow-lg backdrop-blur-md">
             <button type="button" data-tipe="Semua" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-[#B8694C] bg-[#B8694C] px-3 py-1 text-xs font-semibold text-white shadow-2xs transition"><span class="h-2 w-2 rounded-full bg-white chip-dot"></span>Semua</button>
-            <button type="button" data-tipe="Putri" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-pink-400"></span>Kos Putri</button>
-            <button type="button" data-tipe="Putra" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>Kos Putra</button>
+            <button type="button" data-tipe="Putri" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-pink-400"></span>Kost Putri</button>
+            <button type="button" data-tipe="Putra" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>Kost Putra</button>
             <button type="button" data-tipe="Campur" class="chip flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border border-stone-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-stone-700 shadow-2xs transition"><span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>Campur</button>
         </div>
     </div>
@@ -308,7 +318,7 @@
             </button>
         </div>
 
-        <div id="panel-kanan-scroll" data-lenis-scroll class="scroll-thin flex-1 overflow-y-auto">
+        <div id="panel-kanan-scroll" data-lenis-scroll class="scroll-thin min-h-0 flex-1 overflow-y-auto">
             <div data-lenis-content class="flex min-h-full flex-col">
                 <div id="detail-kosong" class="flex flex-1 min-h-[260px] items-center justify-center p-8 text-center text-xs text-stone-500">
                     Pilih kos di daftar atau di peta untuk melihat detailnya.
@@ -359,17 +369,18 @@
                             <div class="flex justify-between gap-4"><dt class="text-stone-500">Minimal sewa</dt><dd id="d-periode" class="font-semibold text-stone-800"></dd></div>
                             <div class="flex justify-between gap-4"><dt class="text-stone-500">No. telepon</dt><dd id="d-telepon" class="font-semibold text-stone-800"></dd></div>
                         </dl>
-
-                        <div class="mt-4">
-                            <button type="button" id="d-rute" class="flex w-full items-center justify-center gap-2 rounded-xl border border-[#B8694C] bg-[#B8694C] py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#955844]">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-                                <span id="d-rute-teks">Lihat Rute</span>
-                            </button>
-                            <p id="d-rute-info" class="mt-1.5 hidden text-center text-[11px] text-stone-500"></p>
-                        </div>
                     </div>
                 </div>
             </div>
+        </div>
+
+        {{-- Footer Aksi Sticky (Selalu Terlihat di Bawah Panel Detail Kos Tanpa Perlu Scroll) --}}
+        <div id="panel-kanan-footer" class="hidden shrink-0 border-t border-stone-100 bg-white/95 px-4 py-3 backdrop-blur-sm">
+            <p id="d-rute-info" class="mb-2 hidden rounded-xl bg-[#fbf5f3] px-3 py-1.5 text-center text-[11px] font-semibold text-[#B8694C]"></p>
+            <button type="button" id="d-rute" class="flex w-full items-center justify-center gap-2 rounded-2xl border border-[#B8694C] bg-[#B8694C] py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#955844] active:scale-[0.99]">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                <span id="d-rute-teks">Lihat Rute</span>
+            </button>
         </div>
     </aside>
 
@@ -728,6 +739,7 @@
         const URL_RUTE = id => @json(url('/api/kos')) + '/' + id + '/rute';
         const URL_JANGKAUAN = @json(route('api.peta.jangkauan'));
         const URL_JALAN = @json(route('api.peta.jaringanJalan'));
+        const URL_PIN_KAMPUS = @json(asset('images/' . rawurlencode('pin kampus.svg')));
         const WARNA = { 'Putri': '#f472b6', 'Putra': '#10b981', 'Campur': '#3b82f6' };
         const BADGE = {
             'Putri':  'border-pink-300 text-pink-600 bg-pink-50',
@@ -925,18 +937,19 @@
             }
         }
 
-        // Marker Kampus SV IPB
+        // Marker Kampus SV IPB (Menggunakan aset public/images/pin kampus.svg + Label Mikro SV IPB)
         L.marker([KAMPUS.lat, KAMPUS.lng], {
             icon: L.divIcon({
                 className: '',
-                html: '<div style="transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px">' +
-                      '<span style="display:flex;width:36px;height:36px;border-radius:10px;background:#1c1917;color:#fff;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.35)">' +
-                      '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 21V9l8-5 8 5v12M9 21v-6h6v6"/></svg></span>' +
-                      '<span style="background:#1c1917;color:#fff;font:700 11px/1 \'Plus Jakarta Sans\',sans-serif;padding:5px 8px;border-radius:6px;white-space:nowrap">' + esc(KAMPUS.nama) + '</span></div>',
+                html: '<div style="position:relative;width:40px;height:45px;transform:translate(-50%,-100%);pointer-events:auto">' +
+                      '<span class="kampus-pin-pulse" style="position:absolute;left:50%;bottom:0;width:16px;height:16px;border-radius:999px;background:rgba(16,16,120,0.26);pointer-events:none"></span>' +
+                      '<img src="' + URL_PIN_KAMPUS + '" alt="Kampus SV IPB" style="position:relative;z-index:2;width:40px;height:49px;display:block;filter:drop-shadow(0 4px 8px rgba(16,16,120,0.28));pointer-events:none">' +
+                      '<span style="position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;background:rgba(255,255,255,0.96);color:#101078;font:800 9px/1 \'Plus Jakarta Sans\',sans-serif;letter-spacing:0.04em;padding:2.5px 7px;border-radius:999px;border:1px solid rgba(16,16,120,0.22);box-shadow:0 1px 4px rgba(16,16,120,0.16);white-space:nowrap">SV IPB</span>' +
+                      '</div>',
                 iconSize: [0, 0]
             }),
             zIndexOffset: 1000, keyboard: false
-        }).addTo(map);
+        }).addTo(map).bindTooltip('Sekolah Vokasi IPB University', { direction: 'top', offset: [0, -46] });
 
         // ---------- State Aplikasi ----------
         const state = {
@@ -1308,26 +1321,6 @@
             }
         }
 
-        // Delegasi klik pada konten popup peta (Desktop)
-        map.on('popupopen', e => {
-            const el = e.popup.getElement();
-            if (el) {
-                const row = el.querySelector('[data-kos-id]');
-                if (row && !row.dataset.bound) {
-                    row.dataset.bound = '1';
-                    row.addEventListener('click', () => {
-                        const id = +row.dataset.kosId;
-                        pilih(id, false);
-                        if (isMobileUI()) {
-                            setMobileView('detail', 'half');
-                        } else {
-                            bukaPanelKanan();
-                        }
-                    });
-                }
-            }
-        });
-
         function updateBadgeFilterMobile() {
             let aktifCount = 0;
             if (state.harga < HARGA_MAX) aktifCount++;
@@ -1411,34 +1404,19 @@
                 mUl.appendChild(mLi);
             });
 
-            // 3. Render Marker di Peta
+            // 3. Render Marker di Peta (Tanpa Popup — klik pin langsung buka detail di Panel Kanan / Bottom Sheet)
             layerKos.clearLayers();
             Object.keys(markers).forEach(id => delete markers[id]);
             daftar.forEach(k => {
                 const m = L.marker([k.lat, k.lng], { icon: ikonKos(k, k.id === state.terpilih), zIndexOffset: k.id === state.terpilih ? 900 : 0 });
 
-                const popupHtml = `
-                    <div class="flex items-center gap-3 p-2 bg-white cursor-pointer hover:bg-[#fbf5f3] transition" data-kos-id="${k.id}">
-                        <img src="${esc(k.fotos[0] || '')}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-stone-100">
-                        <div class="min-w-0 pr-1">
-                            <p class="font-bold text-xs text-stone-900 truncate">${esc(k.nama)}</p>
-                            <p class="font-black text-xs text-[#B8694C] mt-0.5">${rupiah(k.harga)} <span class="font-normal text-[10px] text-stone-400">/bln</span></p>
-                            <p class="text-[10px] text-stone-500 truncate">${jarakTeks(k.jarak_m)} dari kampus</p>
-                        </div>
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#fbf5f3] text-[#B8694C] text-xs font-bold shrink-0 ml-auto">›</span>
-                    </div>
-                `;
-                m.bindPopup(popupHtml, { offset: [0, -14], closeButton: false });
-
                 m.on('click', () => {
                     if (isMobileUI()) {
-                        m.closePopup();
                         setMobileView('detail', sheetSnap === 'peek' ? 'half' : (sheetSnap === 'full' ? 'half' : sheetSnap));
                         pilih(k.id, true);
                     } else {
                         pilih(k.id, false);
                         bukaPanelKanan();
-                        if (markers[k.id]) markers[k.id].openPopup();
                     }
                 });
 
@@ -1568,6 +1546,7 @@
         function tampilkanDetail() {
             const k = cariKos(state.terpilih);
             $('detail').classList.toggle('hidden', !k);
+            $('panel-kanan-footer').classList.toggle('hidden', !k);
             $('detail-kosong').classList.toggle('hidden', !!k);
             if (!k) return;
 

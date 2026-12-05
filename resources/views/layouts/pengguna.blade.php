@@ -95,8 +95,13 @@
         document.addEventListener('DOMContentLoaded', function () {
             const links = [...document.querySelectorAll('.nav-link')];
             const awal = (links.find(l => l.dataset.aktif === 'true') || {}).dataset?.key;
+            let aktifSekarang = awal;
 
-            function setAktif(key) { links.forEach(l => { l.dataset.aktif = String(l.dataset.key === key); }); }
+            function setAktif(key) {
+                if (key === aktifSekarang) return;
+                aktifSekarang = key;
+                links.forEach(l => { l.dataset.aktif = String(l.dataset.key === key); });
+            }
 
             // Logika Menu Mobile
             const btn = document.getElementById('nav-toggle');

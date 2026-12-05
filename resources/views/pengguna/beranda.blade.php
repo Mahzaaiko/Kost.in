@@ -8,11 +8,20 @@
     <style>
         html { scroll-padding-top: 88px; }
 
-        #hero-lottie-container svg,
-        #leaves-lottie-container svg {
+        #hero-lottie-container canvas,
+        #hero-lottie-container svg {
             width: 100% !important;
             height: 100% !important;
             display: block !important;
+        }
+
+        #hero-lottie-container {
+            contain: layout paint;
+        }
+
+        .map-poin-stage {
+            transform: translateZ(0);
+            contain: layout style;
         }
 
         /* Sembunyikan scrollbar horizontal pada carousel mobile */
@@ -39,29 +48,9 @@
             0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
             50%      { transform: translate3d(2px, -4px, 0) rotate(10deg); }
         }
-        @keyframes mLeafFallTop {
-            0%   { transform: translate3d(0, -40px, 0); opacity: 0; }
-            10%  { opacity: 0.92; }
-            88%  { opacity: 0.92; }
-            100% { transform: translate3d(0, 540px, 0); opacity: 0; }
-        }
-        @keyframes mLeafFallBottom {
-            0%   { transform: translate3d(0, -40px, 0); opacity: 0; }
-            10%  { opacity: 0.92; }
-            90%  { opacity: 0.92; }
-            100% { transform: translate3d(0, 860px, 0); opacity: 0; }
-        }
-        @keyframes mLeafSway {
-            0%, 100% { transform: translateX(-12px) rotate(-18deg); }
-            50%      { transform: translateX(14px) rotate(22deg); }
-        }
-
         .m-cloud { will-change: transform; animation: mCloudDrift linear infinite; }
         .m-hero-map { will-change: transform; animation: mHeroMapFloat 4.6s ease-in-out infinite; }
         .m-hero-leaf { will-change: transform; animation: mHeroLeafSway 3.6s ease-in-out infinite; }
-        .m-fall-top { will-change: transform, opacity; animation: mLeafFallTop linear infinite; }
-        .m-fall-bottom { will-change: transform, opacity; animation: mLeafFallBottom linear infinite; }
-        .m-sway { display: block; will-change: transform; animation: mLeafSway ease-in-out infinite; }
 
         /* ================= 4 CARDS INTERACTIVE TILTED FAN ANIMATION (PERSIS GAMBAR 8 FIGMA) ================= */
         .fanned-deck {
@@ -78,21 +67,21 @@
         }
 
         @media (min-width: 1024px) {
-            /* Susunan persis referensi user (referensi_4_card.png): selang-seling naik-turun bertumpuk menyamping */
+            /* Susunan selang-seling naik-turun miring dengan overlap tipis agar teks & ikon tetap terbaca utuh */
             .fanned-deck .card-1 {
-                transform: rotate(-5deg) translateY(-18px);
+                transform: rotate(-3.5deg) translateY(-14px);
                 z-index: 1;
             }
             .fanned-deck .card-2 {
-                transform: rotate(3.5deg) translateY(18px);
+                transform: rotate(2.5deg) translateY(14px);
                 z-index: 2;
             }
             .fanned-deck .card-3 {
-                transform: rotate(-3deg) translateY(-16px);
+                transform: rotate(-2.5deg) translateY(-12px);
                 z-index: 3;
             }
             .fanned-deck .card-4 {
-                transform: rotate(4deg) translateY(16px);
+                transform: rotate(3deg) translateY(12px);
                 z-index: 4;
             }
 
@@ -148,9 +137,9 @@
 @section('content')
     @php
         $warnaBadge = [
-            'Putri'  => 'bg-pink-50 text-pink-700 border-pink-200',
-            'Putra'  => 'bg-blue-50 text-blue-700 border-blue-200',
-            'Campur' => 'bg-purple-50 text-purple-700 border-purple-200',
+            'Putri'  => 'bg-pink-50 text-pink-600 border-pink-300',
+            'Putra'  => 'bg-emerald-50 text-emerald-600 border-emerald-300',
+            'Campur' => 'bg-blue-50 text-blue-600 border-blue-300',
         ];
 
         $labelBadge = [
@@ -188,7 +177,7 @@
                 <div class="max-w-xl md:max-w-[52%] lg:max-w-[46%] xl:max-w-[48%] pointer-events-auto">
 
                     {{-- Pill Tag Rekomendasi --}}
-                    <div class="inline-flex items-center gap-1.5 md:gap-2 rounded-full border border-[#D4EAD2] bg-white/90 px-3 py-1 md:px-3.5 md:py-1.5 text-[10px] sm:text-xs font-bold text-[#163A27] shadow-sm backdrop-blur-sm">
+                    <div class="inline-flex items-center gap-1.5 md:gap-2 rounded-full border border-[#D4EAD2] bg-white/95 px-3 py-1 md:px-3.5 md:py-1.5 text-[10px] sm:text-xs font-bold text-[#163A27] shadow-sm">
                         <span class="h-1.5 w-1.5 md:h-2 md:w-2 rounded-full bg-[#0E7A4D] animate-pulse"></span>
                         <span class="tracking-wide">REKOMENDASI KOST SV IPB</span>
                     </div>
@@ -208,7 +197,7 @@
 
                     {{-- Search Bar Pill Putih Terkoneksi Backend GET q --}}
                     <form action="{{ route('pengguna.jelajahKos') }}" method="GET"
-                          class="mt-4 sm:mt-7 flex max-w-lg items-center overflow-hidden rounded-full border border-[#E6DEC8] bg-white p-1 sm:p-1.5 shadow-md sm:shadow-lg transition focus-within:border-[#B8694C] focus-within:ring-2 focus-within:ring-[#B8694C]/25 backdrop-blur-sm">
+                          class="mt-4 sm:mt-7 flex max-w-lg items-center overflow-hidden rounded-full border border-[#E6DEC8] bg-white p-1 sm:p-1.5 shadow-md sm:shadow-lg transition focus-within:border-[#B8694C] focus-within:ring-2 focus-within:ring-[#B8694C]/25">
                         <div class="flex items-center pl-3 sm:pl-4 text-stone-400">
                             <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -245,11 +234,14 @@
             {{-- Panggung Ilustrasi Pemandangan (Urutan 2 di Mobile Memperlihatkan Panorama Kota & Bukit, Full Background di Web) --}}
             <div class="hero-scenery-stage order-2 relative -mt-4 h-[175px] sm:h-[225px] w-full overflow-hidden pointer-events-none md:mt-0 md:absolute md:inset-0 md:h-full">
                 <div class="max-md:absolute max-md:bottom-0 max-md:left-1/2 max-md:-translate-x-1/2 max-md:w-[155%] max-md:aspect-[1280/1080] md:relative md:w-full md:h-full">
-                    {{-- Container Bodymovin Lottie Hero --}}
-                    <div id="hero-lottie-container" class="absolute inset-0 w-full h-full pointer-events-none"></div>
+                    {{-- Layer 1: Background Kota Statis (1.387 layer di-bake sekali ke canvas agar 0% beban CPU saat scroll) --}}
+                    <canvas id="hero-static-bg" class="hidden md:block absolute inset-0 w-full h-full object-cover pointer-events-none" style="transform: translateZ(0);"></canvas>
 
-                    {{-- Fallback visual instan sebelum Lottie selesai memuat --}}
-                    <div id="hero-fallback" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-700">
+                    {{-- Layer 2: Animasi Ringan (hanya awan, peta 3D 1 gambar, 6 pin, & 3 daun — tanpa 2.115 layer statis) --}}
+                    <div id="hero-lottie-container" class="hidden md:block absolute inset-0 w-full h-full pointer-events-none" style="transform: translateZ(0);"></div>
+
+                    {{-- Fallback visual instan (juga dipakai langsung di Mobile karena awan & peta Mobile sudah pakai CSS GPU) --}}
+                    <div id="hero-fallback" class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-500">
                         <img src="{{ asset('images/Main Content.svg') }}" alt="Ilustrasi Hero Kost.in" class="w-full h-full object-cover object-bottom md:object-top opacity-95">
                     </div>
                 </div>
@@ -263,47 +255,8 @@
 
     </section>
 
-    {{-- ================= WRAPPER DENGAN ANIMASI DAUN JATUH (landing 4.json) ================= --}}
-    {{-- Posisi daun di atas kartu & teks (z-20) sehingga tidak hilang di belakang kartu --}}
-    <div id="falling-leaves-wrapper" class="relative overflow-hidden bg-[#DDEDC4] -mt-1 sm:-mt-2">
-        
-        {{-- Animasi Lottie Daun Jatuh murni dari landing 4.json (Aktif di Tablet & Desktop) --}}
-        <div id="leaves-lottie-container" class="hidden md:block pointer-events-none absolute inset-0 overflow-hidden z-20" aria-hidden="true"></div>
-
-        {{-- Animasi Daun Jatuh Proporsional Khusus Mobile (Menggunakan aset asli daun_1.svg & daun_2.svg agar tidak terpotong rasio layar HP) --}}
-        <div id="mobile-falling-leaves" class="md:hidden pointer-events-none absolute inset-0 overflow-hidden z-20" aria-hidden="true">
-            {{-- Zona Atas: Seksi Tentang Kost.in --}}
-            <div class="absolute inset-x-0 top-0 h-[540px] overflow-hidden">
-                <div class="m-fall-top absolute left-[7%] top-0" style="animation-duration: 11s; animation-delay: -2s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.4s;">
-                </div>
-                <div class="m-fall-top absolute left-[31%] top-0" style="animation-duration: 13.5s; animation-delay: -7.5s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-4.5 h-4.5" style="animation-duration: 4.1s; animation-delay: -1.2s;">
-                </div>
-                <div class="m-fall-top absolute left-[64%] top-0" style="animation-duration: 12s; animation-delay: -4.8s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-4 h-4" style="animation-duration: 3.8s; animation-delay: -2.1s;">
-                </div>
-                <div class="m-fall-top absolute left-[86%] top-0" style="animation-duration: 10.5s; animation-delay: -9s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.2s; animation-delay: -0.6s;">
-                </div>
-            </div>
-
-            {{-- Zona Bawah: Seksi Peta Timbul, Pepohonan, hingga Footer --}}
-            <div class="absolute inset-x-0 bottom-0 h-[860px] overflow-hidden">
-                <div class="m-fall-bottom absolute left-[8%] top-0" style="animation-duration: 13s; animation-delay: -3s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.9s;">
-                </div>
-                <div class="m-fall-bottom absolute left-[28%] top-0" style="animation-duration: 15s; animation-delay: -10s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-4.5 h-4.5" style="animation-duration: 4.3s; animation-delay: -1.8s;">
-                </div>
-                <div class="m-fall-bottom absolute left-[58%] top-0" style="animation-duration: 12.5s; animation-delay: -6.2s;">
-                    <img src="{{ asset('images/daun_2.svg') }}" alt="" class="m-sway w-4 h-4" style="animation-duration: 3.5s; animation-delay: -2.4s;">
-                </div>
-                <div class="m-fall-bottom absolute left-[84%] top-0" style="animation-duration: 14s; animation-delay: -1.5s;">
-                    <img src="{{ asset('images/daun_1.svg') }}" alt="" class="m-sway w-5 h-5" style="animation-duration: 3.7s; animation-delay: -0.9s;">
-                </div>
-            </div>
-        </div>
+    {{-- ================= WRAPPER KONTEN UTAMA (TENTANG, KOS POPULER, PETA, FOOTER) ================= --}}
+    <div class="relative overflow-hidden bg-[#DDEDC4] -mt-1 sm:-mt-2">
 
         {{-- ================= SECTION 2: TENTANG KOST.IN (#DDEDC4) ================= --}}
         <section id="tentang" class="relative bg-[#DDEDC4] pt-6 pb-0 sm:pt-12 lg:pt-16">
@@ -324,7 +277,7 @@
 
                 {{-- 4 CARDS: HORIZONTAL SWIPE DECK DI MOBILE, TILTED OVERLAPPING FAN DECK DI WEB --}}
                 <div class="mt-7 sm:mt-14 lg:mt-20">
-                    <div id="deck-tentang" class="fanned-deck no-scrollbar flex flex-row flex-nowrap items-stretch lg:items-center justify-start lg:justify-center overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none gap-3.5 sm:gap-4 lg:gap-0 lg:-space-x-8 -mx-5 px-5 lg:mx-auto lg:px-0 max-w-none lg:max-w-5xl pt-3 pb-4 lg:pt-4 lg:pb-6">
+                    <div id="deck-tentang" class="fanned-deck no-scrollbar flex flex-row flex-nowrap items-stretch lg:items-center justify-start lg:justify-center overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none gap-3.5 sm:gap-4 lg:gap-0 lg:-space-x-2 -mx-5 px-5 lg:mx-auto lg:px-0 max-w-none lg:max-w-6xl pt-3 pb-4 lg:pt-4 lg:pb-6">
                         
                         {{-- Card 01: Data Terverifikasi (Tilt Left -5deg, z-1) --}}
                         <div class="fanned-card card-1 w-[205px] sm:w-[235px] lg:w-[265px] shrink-0 snap-start rounded-2xl sm:rounded-3xl border border-[#EFE3CC] bg-[#FDF7EA] p-4 sm:p-5 lg:p-6 shadow-md cursor-pointer">
@@ -532,7 +485,7 @@
 
             {{-- GELOMBANG TRANSISI 3: Menuju Section Peta (#DDEDC4) menggunakan gelombang asli gelombang_peta.png --}}
             <div class="relative w-full overflow-hidden leading-none pointer-events-none select-none mt-8 sm:mt-16 lg:mt-20 -mb-[2px] z-30">
-                <img src="{{ asset('images/gelombang_peta.png') }}" alt="" class="w-full h-auto block -mb-[1px]">
+                <img src="{{ asset('images/gelombang_peta.png') }}" alt="" loading="lazy" decoding="async" class="w-full h-auto block -mb-[1px]">
             </div>
         </section>
 
@@ -542,9 +495,9 @@
             <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 pb-8 sm:pb-14 lg:pb-16">
                 <div class="grid items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-14">
                     
-                    {{-- Kiri: Ilustrasi map_3d_poin interaktif (responsif penuh, tidak terpotong di mobile) --}}
+                    {{-- Kiri: Ilustrasi map_3d_poin interaktif (shadow sudah bawaan SVG, tanpa double filter agar scroll 60fps) --}}
                     <div class="lg:col-span-6 flex justify-center items-center">
-                        <div class="w-full max-w-[285px] sm:max-w-[440px] drop-shadow-xl select-none mx-auto overflow-visible">
+                        <div class="map-poin-stage w-full max-w-[285px] sm:max-w-[440px] select-none mx-auto overflow-visible">
                             @include('pengguna.partials.map_poin')
                         </div>
                     </div>
@@ -563,18 +516,18 @@
                             Pantau sebaran kost dari area SV IPB, lalu pilih sendiri hunian yang paling nyaman dan pas buatmu.
                         </p>
 
-                        {{-- Legenda Kategori --}}
+                        {{-- Legenda Kategori (Seragam dengan warna pin & chip di Jelajah Kos) --}}
                         <div class="mt-4 sm:mt-7 flex flex-wrap items-center gap-4 sm:gap-6 text-xs sm:text-sm font-bold text-[#163A27]">
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#EC4899] shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-pink-400 shadow-sm"></span>
                                 <span>Putri</span>
                             </span>
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#3B82F6] shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-emerald-500 shadow-sm"></span>
                                 <span>Putra</span>
                             </span>
                             <span class="flex items-center gap-2">
-                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#A855F7] shadow-sm"></span>
+                                <span class="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-blue-500 shadow-sm"></span>
                                 <span>Campur</span>
                             </span>
                         </div>
@@ -593,9 +546,9 @@
                 </div>
             </div>
 
-            {{-- SILUET PEPOHONAN DI ATAS FOOTER (Daun jatuh mengalir melewati depan pepohonan ini) --}}
+            {{-- SILUET PEPOHONAN DI ATAS FOOTER --}}
             <div class="relative w-full overflow-hidden leading-none select-none pointer-events-none -mt-1 -mb-[1px] z-10">
-                <img src="{{ asset('images/footer_pepohonan.svg') }}" alt="Siluet Pepohonan" class="w-full h-auto block">
+                <img src="{{ asset('images/footer_pepohonan.svg') }}" alt="Siluet Pepohonan" loading="lazy" decoding="async" class="w-full h-auto block">
             </div>
         </section>
 
@@ -603,37 +556,27 @@
         {{-- Di dalam falling-leaves-wrapper agar animasi daun tetap mengalir sampai footer akhir --}}
         <footer class="relative z-10 bg-[#285F40] text-stone-200 -mt-[1px]">
             <div class="relative z-30 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-12 lg:py-16">
-                <div class="grid gap-10 sm:grid-cols-2 md:grid-cols-12 items-start">
+                <div class="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
                     
                     {{-- Brand & Deskripsi --}}
-                    <div class="sm:col-span-2 md:col-span-6">
+                    <div class="max-w-sm">
                         <a href="{{ route('pengguna.beranda') }}" class="inline-flex items-center gap-2.5">
                             <img src="{{ asset('images/logo kost.in.svg') }}" alt="Kost.in" class="h-8 w-auto object-contain">
                             <span class="text-xl font-black tracking-tight text-white">Kost<span class="text-[#B8694C]">.in</span></span>
                         </a>
-                        <p class="mt-4 max-w-sm text-sm leading-relaxed text-emerald-100/85 font-medium">
+                        <p class="mt-4 text-sm leading-relaxed text-emerald-100/85 font-medium">
                             Bantu kamu nemuin kost yang nyaman dan aman di sekitar kampus SV IPB, Bogor.
                         </p>
                     </div>
 
-                    {{-- Menu Navigasi --}}
-                    <div class="md:col-span-3">
+                    {{-- Menu Navigasi (Pojok Kanan, teks tetap rata kiri) --}}
+                    <div class="text-left sm:min-w-[160px]">
                         <h3 class="text-xs font-black uppercase tracking-widest text-emerald-200">Menu</h3>
                         <ul class="mt-4 space-y-2.5 text-sm font-semibold text-emerald-100/85">
                             <li><a href="{{ route('pengguna.beranda') }}" class="transition hover:text-white">Beranda</a></li>
                             <li><a href="#tentang" class="transition hover:text-white">Tentang</a></li>
                             <li><a href="#peta" class="transition hover:text-white">Peta</a></li>
                             <li><a href="{{ route('pengguna.jelajahKos') }}" class="transition hover:text-white">Jelajah Kost</a></li>
-                        </ul>
-                    </div>
-
-                    {{-- Info Kampus --}}
-                    <div class="md:col-span-3">
-                        <h3 class="text-xs font-black uppercase tracking-widest text-emerald-200">Kampus</h3>
-                        <ul class="mt-4 space-y-2.5 text-sm font-medium text-emerald-100/85">
-                            <li>Sekolah Vokasi IPB University</li>
-                            <li>Kota Bogor, Jawa Barat</li>
-                            <li class="pt-1 text-xs text-emerald-300">100% Gratis Tanpa Biaya Admin</li>
                         </ul>
                     </div>
 
@@ -656,62 +599,193 @@
 @push('scripts')
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // 1. Inisialisasi Bodymovin Lottie Hero Desktop (1280 x 1080)
+        // 1. Inisialisasi Hero Lottie Ultra-Ringan untuk Tablet/Desktop:
+        //    Main Content.json punya 2.158 layer, padahal 2.115 di antaranya statis (1.387 kota + 728 peta 3D).
+        //    Kita bake kedua grup statis tersebut SEKALI saja saat load, lalu jalankan hanya ~38 layer bergerak!
         const heroContainer = document.getElementById('hero-lottie-container');
+        const heroStaticBg = document.getElementById('hero-static-bg');
         const heroFallback = document.getElementById('hero-fallback');
+        const isDesktopHero = window.matchMedia('(min-width: 768px)').matches;
 
-        if (heroContainer && typeof lottie !== 'undefined') {
-            const heroAnim = lottie.loadAnimation({
-                container: heroContainer,
-                renderer: 'svg',
-                loop: true,
-                autoplay: true,
-                path: "{{ asset('images/Main Content.json') }}",
-                rendererSettings: {
-                    preserveAspectRatio: 'xMidYMid slice'
-                }
-            });
-
-            heroAnim.addEventListener('DOMLoaded', function () {
-                if (heroFallback) {
-                    heroFallback.classList.add('opacity-0');
-                    setTimeout(function () { heroFallback.remove(); }, 700);
-                }
-            });
-
-            // Fallback timeout jika DOMLoaded sudah lewat
-            setTimeout(function () {
-                if (heroFallback) heroFallback.classList.add('opacity-0');
-            }, 1200);
-
-            // Pause animasi Hero (3.5MB SVG) saat di luar layar agar scroll tetap ringan & 60fps
-            if ('IntersectionObserver' in window) {
-                const heroObs = new IntersectionObserver(function (entries) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) heroAnim.play();
-                        else heroAnim.pause();
-                    });
-                }, { rootMargin: '150px 0px' });
-                heroObs.observe(heroContainer);
+        function bakeLottieOnce(animData, width, height, dpr) {
+            const host = document.createElement('div');
+            host.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:' + width + 'px;height:' + height + 'px;visibility:hidden;pointer-events:none;overflow:hidden;';
+            document.body.appendChild(host);
+            let tmpAnim = null;
+            try {
+                tmpAnim = lottie.loadAnimation({
+                    container: host,
+                    renderer: 'canvas',
+                    loop: false,
+                    autoplay: false,
+                    animationData: animData,
+                    rendererSettings: {
+                        clearCanvas: true,
+                        dpr: dpr
+                    }
+                });
+                tmpAnim.goToAndStop(0, true);
+                const srcCanvas = host.querySelector('canvas');
+                if (!srcCanvas) return null;
+                const copy = document.createElement('canvas');
+                copy.width = srcCanvas.width;
+                copy.height = srcCanvas.height;
+                copy.getContext('2d').drawImage(srcCanvas, 0, 0);
+                return copy;
+            } finally {
+                if (tmpAnim) tmpAnim.destroy();
+                host.remove();
             }
         }
 
-        // 2. Inisialisasi Bodymovin Lottie Daun Jatuh (landing 4.json untuk Tablet & Desktop)
-        const leavesContainer = document.getElementById('leaves-lottie-container');
-        if (leavesContainer && typeof lottie !== 'undefined') {
-            lottie.loadAnimation({
-                container: leavesContainer,
-                renderer: 'svg',
-                loop: true,
-                autoplay: true,
-                path: "{{ asset('images/landing 4.json') }}",
-                rendererSettings: {
-                    preserveAspectRatio: 'xMidYMin slice'
-                }
-            });
+        if (isDesktopHero && heroContainer && heroStaticBg && typeof lottie !== 'undefined') {
+            fetch("{{ asset('images/Main Content.json') }}")
+                .then(function (res) { return res.json(); })
+                .then(function (raw) {
+                    const bgDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+                    const asset11 = (raw.assets || []).find(function (a) { return a.id === 'asset_11'; });
+                    const cityLayer = (raw.layers || []).find(function (l) { return l.refId === 'asset_11'; });
+                    const mapRoot = (raw.layers || []).find(function (l) { return l.ind === 13; });
+
+                    // A. Bake 1.387 layer kota statis SEKALI ke #hero-static-bg
+                    if (asset11 && cityLayer && Array.isArray(asset11.layers) && asset11.layers.length > 2) {
+                        const staticCityAsset = Object.assign({}, asset11, {
+                            layers: asset11.layers.slice(2)
+                        });
+                        const staticBgData = {
+                            v: raw.v, fr: raw.fr, ip: 0, op: 1, w: raw.w, h: raw.h, nm: 'StaticBG', ddd: 0,
+                            assets: [staticCityAsset],
+                            layers: [JSON.parse(JSON.stringify(cityLayer))]
+                        };
+                        const bakedBg = bakeLottieOnce(staticBgData, raw.w, raw.h, bgDpr);
+                        if (bakedBg) {
+                            heroStaticBg.width = bakedBg.width;
+                            heroStaticBg.height = bakedBg.height;
+                            heroStaticBg.getContext('2d').drawImage(bakedBg, 0, 0);
+                        }
+                    }
+
+                    // B. Bake 728 layer vektor statis map_3d_header SEKALI menjadi 1 gambar PNG tajam
+                    const MAP_PAD = 40;
+                    const MAP_W = 520;
+                    const MAP_H = 380;
+                    let bakedMapAsset = null;
+                    let bakedMapLayer = null;
+
+                    if (mapRoot) {
+                        const staticMapChildren = raw.layers.filter(function (l) {
+                            return (l.parent === 13 && l.ty === 4) || l.ind === 67 || l.parent === 67;
+                        });
+                        const mapRootNeutral = Object.assign({}, mapRoot, {
+                            parent: undefined,
+                            ks: {
+                                o: { a: 0, k: 100 },
+                                r: { a: 0, k: 0 },
+                                p: { a: 0, k: [MAP_PAD, MAP_PAD, 0] },
+                                a: { a: 0, k: [0, 0, 0] },
+                                s: { a: 0, k: [100, 100, 100] }
+                            }
+                        });
+                        const staticMapData = {
+                            v: raw.v, fr: raw.fr, ip: 0, op: 1, w: MAP_W, h: MAP_H, nm: 'StaticMap3D', ddd: 0,
+                            assets: [],
+                            layers: [mapRootNeutral].concat(staticMapChildren)
+                        };
+                        const bakedMapCanvas = bakeLottieOnce(staticMapData, MAP_W, MAP_H, 2);
+                        if (bakedMapCanvas) {
+                            const sx = bakedMapCanvas.width / MAP_W;
+                            const sy = bakedMapCanvas.height / MAP_H;
+                            bakedMapAsset = {
+                                id: 'baked_map_3d',
+                                w: bakedMapCanvas.width,
+                                h: bakedMapCanvas.height,
+                                u: '',
+                                p: bakedMapCanvas.toDataURL('image/png'),
+                                e: 1
+                            };
+                            bakedMapLayer = {
+                                ddd: 0, ind: 9001, ty: 2, nm: 'Baked Map 3D', refId: 'baked_map_3d',
+                                parent: 13, sr: 1,
+                                ks: {
+                                    o: { a: 0, k: 100 },
+                                    r: { a: 0, k: 0 },
+                                    p: { a: 0, k: [-MAP_PAD, -MAP_PAD, 0] },
+                                    a: { a: 0, k: [0, 0, 0] },
+                                    s: { a: 0, k: [100 / sx, 100 / sy, 100] }
+                                },
+                                ao: 0, ip: raw.ip, op: raw.op, st: 0, bm: 0
+                            };
+                        }
+                    }
+
+                    // C. Susun animasi ultra-ringan (~38 layer saja: awan, 1 gambar peta, 6 pin, 3 daun)
+                    const liveAssets = (raw.assets || []).map(function (a) {
+                        if (a.id === 'asset_11' && Array.isArray(a.layers)) {
+                            return Object.assign({}, a, { layers: a.layers.slice(0, 2) });
+                        }
+                        return a;
+                    });
+                    if (bakedMapAsset) liveAssets.push(bakedMapAsset);
+
+                    const liveLayers = [];
+                    let insertedBakedMap = false;
+                    (raw.layers || []).forEach(function (l) {
+                        const isStaticMapVector = (l.parent === 13 && l.ty === 4) || l.ind === 67 || l.parent === 67 || l.ind === 760;
+                        if (isStaticMapVector) {
+                            if (bakedMapLayer && !insertedBakedMap) {
+                                liveLayers.push(bakedMapLayer);
+                                insertedBakedMap = true;
+                            }
+                            return;
+                        }
+                        liveLayers.push(l);
+                    });
+
+                    const liveData = Object.assign({}, raw, {
+                        assets: liveAssets,
+                        layers: liveLayers
+                    });
+
+                    const heroAnim = lottie.loadAnimation({
+                        container: heroContainer,
+                        renderer: 'svg',
+                        loop: true,
+                        autoplay: true,
+                        animationData: liveData,
+                        rendererSettings: {
+                            preserveAspectRatio: 'xMidYMid slice',
+                            progressiveLoad: false
+                        }
+                    });
+
+                    heroAnim.addEventListener('DOMLoaded', function () {
+                        if (heroFallback) {
+                            heroFallback.classList.add('opacity-0');
+                            setTimeout(function () { heroFallback.remove(); }, 500);
+                        }
+                    });
+
+                    setTimeout(function () {
+                        if (heroFallback) heroFallback.classList.add('opacity-0');
+                    }, 900);
+
+                    // Pause animasi segera saat Hero di luar viewport
+                    if ('IntersectionObserver' in window) {
+                        const heroObs = new IntersectionObserver(function (entries) {
+                            entries.forEach(function (entry) {
+                                if (entry.isIntersecting) heroAnim.play();
+                                else heroAnim.pause();
+                            });
+                        }, { rootMargin: '20px 0px' });
+                        heroObs.observe(heroContainer);
+                    }
+                })
+                .catch(function (err) {
+                    console.warn('Hero Lottie fallback aktif:', err);
+                });
         }
 
-        // 3. Sinkronisasi Indikator Dots Carousel Mobile (4 Card Tentang & Kos Populer)
+        // 2. Sinkronisasi Indikator Dots Carousel Mobile (4 Card Tentang & Kos Populer)
         function bindCarouselDots(trackId, dotsId, activeClass, inactiveClass) {
             const track = document.getElementById(trackId);
             const dotsWrap = document.getElementById(dotsId);
