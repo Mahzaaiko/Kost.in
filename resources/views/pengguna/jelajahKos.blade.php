@@ -798,7 +798,7 @@
         // Layer: jangkauan jalan kaki dari kampus (isochrone)
         // Warna per pita: makin dekat kampus makin pekat, supaya beda waktu tempuh terlihat jelas.
         const WARNA_PITA = ['#115e59', '#0d9488', '#2dd4bf', '#99f6e4'];
-        const OPASITAS_PITA = 0.35;
+        const OPASITAS_PITA = 0.25;
         const layerJangkauan = L.layerGroup();
         function gambarJangkauan(data) {
             const naik = (data.features || []).slice().sort((a, b) => a.properties.menit - b.properties.menit);
@@ -1394,9 +1394,9 @@
             if (r.tersedia) {
                 const titik = r.geometri.coordinates.map(c => [c[1], c[0]]);
                 const tengah = titik[Math.floor(titik.length / 2)];
-                const garis = L.polyline(titik, { color: COKLAT, weight: 5, opacity: 0.9, lineJoin: 'round' });
+                const garis = L.polyline(titik, { color: COKLAT, weight: 4, opacity: 0.8, lineJoin: 'round' });
                 lapisan = [
-                    L.polyline(titik, { color: '#fff', weight: 9, opacity: 0.9, lineJoin: 'round' }),
+                    L.polyline(titik, { color: '#fff', weight: 6, opacity: 0.6, lineJoin: 'round' }),
                     garis,
                     L.marker(tengah, { icon: labelPeta(jarakTeks(r.panjang_m) + ' · ' + r.durasi_menit + ' menit'), interactive: false, keyboard: false })
                 ];
