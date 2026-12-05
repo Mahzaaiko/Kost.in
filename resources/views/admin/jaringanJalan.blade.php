@@ -23,50 +23,72 @@
     </div>
 @endunless
 
-{{-- ================= HEADER ================= --}}
-<div>
-    <h2 class="text-2xl font-bold text-ink">Jaringan Jalan</h2>
-    <p class="mt-1 text-sm text-slate-500">Tambahkan gang hasil survei yang belum ada di peta OpenStreetMap. Gang langsung dipakai rute semua kos bila lebih pendek.</p>
+{{-- ================= RINGKASAN ================= --}}
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500">Gang hasil survei</p>
+        <p class="mt-1 text-2xl font-extrabold text-ink">{{ $rekaman->count() }} <span class="text-sm font-semibold text-slate-500">gang</span></p>
+    </div>
+    <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500">Total panjang gang</p>
+        <p class="mt-1 text-2xl font-extrabold text-ink">{{ number_format($rekaman->sum('panjang_m'), 0, ',', '.') }} <span class="text-sm font-semibold text-slate-500">m</span></p>
+    </div>
+    <div class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500">Kos dengan rute lebih pendek</p>
+        <p class="mt-1 text-2xl font-extrabold text-[#2563eb]"><span id="ringkas-hemat">...</span> <span class="text-sm font-semibold text-slate-500">dari {{ $kos->count() }} kos</span></p>
+    </div>
 </div>
 
+{{-- ================= PETA + DAFTAR GANG ================= --}}
 <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
 
-    {{-- ================= KOLOM KIRI: UPLOAD + DAFTAR ================= --}}
-    <div class="space-y-6">
-        <div class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-            <h3 class="text-base font-bold text-ink">Unggah Rekaman Gang</h3>
-            <p class="mt-1 text-xs leading-relaxed text-slate-500">File GPX dari aplikasi GPS, atau GeoJSON berisi satu garis. Satu file untuk satu gang. Mulai dan akhiri rekaman di jalan yang sudah ada (maksimal {{ $toleransi }} m). Gang buntu boleh, asal satu ujungnya di jalan.</p>
-
-            <form method="POST" action="{{ route('admin.jaringanJalan.store') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
-                @csrf
+    {{-- Peta pembanding --}}
+    <div class="lg:col-span-2">
+        <div id="kartu-peta" class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <label for="berkas" class="mb-1.5 block text-sm font-semibold text-slate-700">File rekaman <span class="text-red-500">*</span></label>
-                    <input type="file" id="berkas" name="berkas" required accept=".gpx,.geojson,.json" class="block w-full rounded-xl border border-stone-200 bg-white text-sm text-slate-600 file:mr-3 file:border-0 file:bg-[#F8EFEA] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-[#B8694C]">
-                    <p class="mt-1 text-[11px] text-slate-500">.gpx, .geojson, atau .json, maksimal {{ (int) config('kostin.routing.berkas_survei_maks_kb') / 1024 }} MB.</p>
+                    <h3 class="text-base font-bold text-ink">Bandingkan Rute</h3>
+                    <p class="mt-1 text-xs text-slate-500">Pilih kos untuk melihat rute dengan dan tanpa gang hasil survei.</p>
                 </div>
-                <div>
-                    <label for="nama" class="mb-1.5 block text-sm font-semibold text-slate-700">Nama gang</label>
-                    <input type="text" id="nama" name="nama" maxlength="150" value="{{ old('nama') }}" placeholder="Contoh: Gang Malabar Ujung ke Sancang" class="block w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-[#B8694C] focus:outline-none focus:ring-1 focus:ring-[#B8694C]">
-                </div>
-                <div>
-                    <label for="catatan" class="mb-1.5 block text-sm font-semibold text-slate-700">Catatan</label>
-                    <textarea id="catatan" name="catatan" rows="2" maxlength="500" placeholder="Contoh: lewat jembatan kecil, direkam Andi 2 Nov" class="block w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-[#B8694C] focus:outline-none focus:ring-1 focus:ring-[#B8694C]">{{ old('catatan') }}</textarea>
-                </div>
-                <button type="submit" @disabled(! $adaJaringanOsm) class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8694C] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#955844] disabled:cursor-not-allowed disabled:opacity-50">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                    Unggah dan Sambungkan
-                </button>
-            </form>
-        </div>
-
-        <div class="rounded-2xl border border-stone-200 bg-white shadow-sm">
-            <div class="flex items-center justify-between border-b border-stone-200 px-6 py-4">
-                <h3 class="text-base font-bold text-ink">Gang Hasil Survei</h3>
-                <span class="text-xs font-medium text-slate-500">{{ $rekaman->count() }} gang, {{ number_format($rekaman->sum('panjang_m'), 0, ',', '.') }} m</span>
+                <select id="pilih-kos" class="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-ink focus:border-[#B8694C] focus:outline-none focus:ring-1 focus:ring-[#B8694C] sm:w-64">
+                    <option value="">Pilih kos...</option>
+                    @foreach ($kos as $k)
+                        <option value="{{ $k['id'] }}">{{ $k['nama'] }}</option>
+                    @endforeach
+                </select>
             </div>
-            <div class="max-h-[420px] divide-y divide-stone-100 overflow-y-auto">
-                @forelse ($rekaman as $r)
-                    <div class="px-6 py-4">
+
+            <div class="relative z-0 mt-4 overflow-hidden rounded-xl border border-stone-200">
+                <div id="peta-jaringan" class="h-[520px] w-full"></div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-slate-600">
+                <span class="flex items-center gap-2"><span class="inline-block h-1.5 w-6 rounded bg-[#2563eb] ring-2 ring-white"></span>Gang hasil survei</span>
+                <span class="flex items-center gap-2"><span class="inline-block h-0 w-6 border-t-2 border-dashed border-red-500"></span>Gang tidak tersambung</span>
+                <span class="flex items-center gap-2"><span class="inline-block h-0 w-6 border-t-[3px] border-dashed border-slate-500"></span>Rute OSM saja</span>
+                <span class="flex items-center gap-2"><span class="inline-block h-1 w-6 rounded bg-[#B8694C]"></span>Rute OSM + survei</span>
+                <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-full bg-[#21338A] ring-2 ring-[#E5007D]/60"></span>Kampus SV IPB</span>
+            </div>
+
+            <div id="info-banding" class="mt-4 hidden grid-cols-2 gap-3 sm:grid-cols-4"></div>
+        </div>
+    </div>
+
+    {{-- Daftar gang --}}
+    <div class="flex flex-col rounded-2xl border border-stone-200 bg-white shadow-sm">
+        <div class="flex items-center justify-between gap-3 border-b border-stone-200 px-5 py-4">
+            <div>
+                <h3 class="text-base font-bold text-ink">Gang Hasil Survei</h3>
+                <p class="mt-0.5 text-[11px] text-slate-500">Klik gang untuk melihatnya di peta.</p>
+            </div>
+            <button type="button" id="buka-unggah" @disabled(! $adaJaringanOsm) class="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#B8694C] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#955844] disabled:cursor-not-allowed disabled:opacity-50">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>
+                Unggah Gang
+            </button>
+        </div>
+        <div class="max-h-[600px] flex-1 divide-y divide-stone-100 overflow-y-auto">
+            @forelse ($rekaman as $r)
+                    <div data-baris-gang="{{ $r->id }}" class="px-5 py-3.5 transition">
                         <div class="flex items-start justify-between gap-3">
                             <button type="button" data-lihat-gang="{{ $r->id }}" class="text-left">
                                 <p class="text-sm font-bold text-ink hover:text-[#B8694C]">{{ $r->namaTampil() }}</p>
@@ -92,40 +114,42 @@
                 @empty
                     <p class="px-6 py-8 text-center text-sm text-slate-500">Belum ada gang yang diunggah.</p>
                 @endforelse
-            </div>
         </div>
     </div>
+</div>
 
-    {{-- ================= KOLOM KANAN: PETA PEMBANDING ================= --}}
-    <div class="lg:col-span-2">
-        <div id="kartu-peta" class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
-            <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                    <h3 class="text-base font-bold text-ink">Bandingkan Rute</h3>
-                    <p class="mt-1 text-xs text-slate-500">Pilih kos untuk melihat rute dengan dan tanpa gang hasil survei.</p>
-                </div>
-                <select id="pilih-kos" class="rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-ink focus:border-[#B8694C] focus:outline-none focus:ring-1 focus:ring-[#B8694C] sm:w-64">
-                    <option value="">Pilih kos...</option>
-                    @foreach ($kos as $k)
-                        <option value="{{ $k['id'] }}">{{ $k['nama'] }}</option>
-                    @endforeach
-                </select>
+{{-- ================= MODAL UNGGAH ================= --}}
+<div id="modal-unggah" class="fixed inset-0 z-[2000] hidden items-center justify-center bg-black/40 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="judul-unggah">
+    <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <h3 id="judul-unggah" class="text-base font-bold text-ink">Unggah Rekaman Gang</h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-500">File GPX dari aplikasi GPS, atau GeoJSON berisi satu garis. Satu file untuk satu gang. Mulai dan akhiri rekaman di jalan yang sudah ada (maksimal {{ $toleransi }} m). Gang buntu boleh, asal satu ujungnya di jalan.</p>
             </div>
-
-            <div class="relative z-0 mt-4 overflow-hidden rounded-xl border border-stone-200">
-                <div id="peta-jaringan" class="h-[460px] w-full"></div>
-            </div>
-
-            <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-slate-600">
-                <span class="flex items-center gap-2"><span class="inline-block h-1 w-6 rounded bg-[#B8694C]"></span>Gang hasil survei</span>
-                <span class="flex items-center gap-2"><span class="inline-block h-0 w-6 border-t-2 border-dashed border-red-500"></span>Gang tidak tersambung</span>
-                <span class="flex items-center gap-2"><span class="inline-block h-0 w-6 border-t-[3px] border-dashed border-slate-500"></span>Rute OSM saja</span>
-                <span class="flex items-center gap-2"><span class="inline-block h-1 w-6 rounded bg-[#2563eb]"></span>Rute OSM + survei</span>
-                <span class="flex items-center gap-2"><span class="inline-block h-3 w-3 rounded-[3px] bg-stone-900"></span>Kampus</span>
-            </div>
-
-            <div id="info-banding" class="mt-4 hidden grid-cols-2 gap-3 sm:grid-cols-4"></div>
+            <button type="button" id="tutup-unggah" aria-label="Tutup" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-slate-500 transition hover:bg-stone-200">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
         </div>
+        <form method="POST" action="{{ route('admin.jaringanJalan.store') }}" enctype="multipart/form-data" class="mt-5 space-y-4">
+                @csrf
+                <div>
+                    <label for="berkas" class="mb-1.5 block text-sm font-semibold text-slate-700">File rekaman <span class="text-red-500">*</span></label>
+                    <input type="file" id="berkas" name="berkas" required accept=".gpx,.geojson,.json" class="block w-full rounded-xl border border-stone-200 bg-white text-sm text-slate-600 file:mr-3 file:border-0 file:bg-[#F8EFEA] file:px-4 file:py-2.5 file:text-xs file:font-bold file:text-[#B8694C]">
+                    <p class="mt-1 text-[11px] text-slate-500">.gpx, .geojson, atau .json, maksimal {{ (int) config('kostin.routing.berkas_survei_maks_kb') / 1024 }} MB.</p>
+                </div>
+                <div>
+                    <label for="nama" class="mb-1.5 block text-sm font-semibold text-slate-700">Nama gang</label>
+                    <input type="text" id="nama" name="nama" maxlength="150" value="{{ old('nama') }}" placeholder="Contoh: Gang Malabar Ujung ke Sancang" class="block w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-[#B8694C] focus:outline-none focus:ring-1 focus:ring-[#B8694C]">
+                </div>
+                <div>
+                    <label for="catatan" class="mb-1.5 block text-sm font-semibold text-slate-700">Catatan</label>
+                    <textarea id="catatan" name="catatan" rows="2" maxlength="500" placeholder="Contoh: lewat jembatan kecil, direkam Andi 2 Nov" class="block w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-[#B8694C] focus:outline-none focus:ring-1 focus:ring-[#B8694C]">{{ old('catatan') }}</textarea>
+                </div>
+                <button type="submit" @disabled(! $adaJaringanOsm) class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#B8694C] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#955844] disabled:cursor-not-allowed disabled:opacity-50">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                    Unggah dan Sambungkan
+                </button>
+            </form>
     </div>
 </div>
 
@@ -187,6 +211,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const REKAMAN = @js($rekaman->map(fn ($r) => ['id' => $r->id, 'nama' => $r->namaTampil(), 'ujung' => $r->ujung_tersambung])->keyBy('id'));
     const KOS = @js($kos->keyBy('id'));
     const URL_BANDINGKAN = @js(route('admin.jaringanJalan.bandingkan', ['kos' => '__ID__']));
+    const URL_PIN_KAMPUS = @js(asset('images/' . rawurlencode('pin kampus.svg')));
+    const BIRU = '#2563eb';
+    const COKLAT = '#B8694C';
+
+    // ---------- Modal unggah ----------
+    const modal = document.getElementById('modal-unggah');
+    const bukaModal = v => { modal.classList.toggle('hidden', !v); modal.classList.toggle('flex', v); };
+    document.getElementById('buka-unggah').addEventListener('click', () => bukaModal(true));
+    document.getElementById('tutup-unggah').addEventListener('click', () => bukaModal(false));
+    modal.addEventListener('click', e => { if (e.target === modal) bukaModal(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') bukaModal(false); });
+    @if ($errors->any() || old('nama') || old('catatan'))
+        bukaModal(true);
+    @endif
 
     const fmtM = m => m === null || m === undefined ? '-' : Math.round(m).toLocaleString('id-ID') + ' m';
     const fmtRasio = r => r === null || r === undefined ? '-' : r.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -198,10 +236,15 @@ document.addEventListener('DOMContentLoaded', function () {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(peta);
 
+    // Pin kampus sama dengan halaman pengguna.
     L.marker([KAMPUS.lat, KAMPUS.lng], {
-        icon: L.divIcon({ className: '', html: '<span style="display:flex;width:18px;height:18px;border-radius:5px;background:#1c1917;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>', iconSize: [0, 0] }),
-        keyboard: false
-    }).addTo(peta).bindTooltip(KAMPUS.nama, { direction: 'top', offset: [0, -10] });
+        icon: L.divIcon({
+            className: '',
+            html: '<div style="position:relative;width:34px;height:42px;transform:translate(-50%,-100%)"><img src="' + URL_PIN_KAMPUS + '" alt="Kampus SV IPB" style="width:34px;height:42px;display:block;filter:drop-shadow(0 3px 6px rgba(16,16,120,0.3))"></div>',
+            iconSize: [0, 0]
+        }),
+        zIndexOffset: 1000, keyboard: false
+    }).addTo(peta).bindTooltip(KAMPUS.nama, { direction: 'top', offset: [0, -42] });
 
     // Gang hasil survei
     const lapisanGang = {};
@@ -209,29 +252,40 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!geo) return;
         const info = REKAMAN[id] || { nama: 'Gang', ujung: 0 };
         const putus = info.ujung === 0;
-        lapisanGang[id] = L.geoJSON(geo, {
-            style: { color: putus ? '#ef4444' : '#B8694C', weight: 5, opacity: 0.9, dashArray: putus ? '6 6' : null }
-        }).addTo(peta).bindTooltip(info.nama, { sticky: true });
+        // Garis tepi putih di bawah agar gang kontras dengan jalan OSM.
+        const tepi = L.geoJSON(geo, { style: { color: '#ffffff', weight: 9, opacity: 0.9 }, interactive: false });
+        const garis = L.geoJSON(geo, {
+            style: { color: putus ? '#ef4444' : BIRU, weight: 5, opacity: 1, dashArray: putus ? '6 6' : null }
+        }).bindTooltip(info.nama, { sticky: true });
+        garis.on('click', () => sorotGang(id, false));
+        lapisanGang[id] = L.featureGroup([tepi, garis]).addTo(peta);
+        lapisanGang[id].garis = garis;
     });
     const semuaGang = Object.values(lapisanGang);
     if (semuaGang.length) {
         peta.fitBounds(L.featureGroup(semuaGang).getBounds().extend([KAMPUS.lat, KAMPUS.lng]), { padding: [30, 30], maxZoom: 17 });
     }
 
-    // Titik kos
-    Object.values(KOS).forEach(k => {
-        L.circleMarker([k.lat, k.lng], { radius: 5, color: '#fff', weight: 1.5, fillColor: '#64748b', fillOpacity: 1 })
-            .addTo(peta).bindTooltip(k.nama, { direction: 'top' })
-            .on('click', () => pilihKos(k.id));
-    });
-
-    document.querySelectorAll('[data-lihat-gang]').forEach(el => el.addEventListener('click', () => {
-        const lapisan = lapisanGang[el.dataset.lihatGang];
-        if (lapisan) {
-            peta.fitBounds(lapisan.getBounds(), { padding: [60, 60], maxZoom: 18 });
-            lapisan.openTooltip(lapisan.getBounds().getCenter());
+    // Sorot gang: tebalkan garisnya di peta dan tandai barisnya di daftar.
+    let gangAktif = null;
+    function sorotGang(id, zoom) {
+        id = String(id);
+        if (gangAktif && lapisanGang[gangAktif]) lapisanGang[gangAktif].garis.setStyle({ weight: 5 });
+        document.querySelectorAll('[data-baris-gang]').forEach(el => el.classList.remove('bg-blue-50'));
+        gangAktif = id;
+        const lapisan = lapisanGang[id];
+        if (!lapisan) return;
+        lapisan.garis.setStyle({ weight: 8 });
+        lapisan.bringToFront();
+        const baris = document.querySelector(`[data-baris-gang="${id}"]`);
+        if (baris) {
+            baris.classList.add('bg-blue-50');
+            baris.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
-    }));
+        if (zoom) peta.fitBounds(lapisan.getBounds(), { padding: [60, 60], maxZoom: 18 });
+        lapisan.garis.openTooltip(lapisan.getBounds().getCenter());
+    }
+    document.querySelectorAll('[data-lihat-gang]').forEach(el => el.addEventListener('click', () => sorotGang(el.dataset.lihatGang, true)));
 
     // ---------- Data banding per kos (dipakai tabel dan peta) ----------
     const hasil = {};
@@ -274,8 +328,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const k = KOS[id];
         if (d.geometri_osm) L.geoJSON(d.geometri_osm, { style: { color: '#475569', weight: 4, opacity: 0.85, dashArray: '8 8' } }).addTo(lapisanRute);
-        if (d.geometri_survei) L.geoJSON(d.geometri_survei, { style: { color: '#2563eb', weight: 5, opacity: 0.85 } }).addTo(lapisanRute);
-        L.circleMarker([k.lat, k.lng], { radius: 8, color: '#fff', weight: 2, fillColor: '#B8694C', fillOpacity: 1 }).addTo(lapisanRute).bindTooltip(k.nama, { permanent: true, direction: 'top', offset: [0, -8] });
+        if (d.geometri_survei) L.geoJSON(d.geometri_survei, { style: { color: COKLAT, weight: 5, opacity: 0.9 } }).addTo(lapisanRute);
+        L.circleMarker([k.lat, k.lng], { radius: 8, color: '#fff', weight: 2, fillColor: COKLAT, fillOpacity: 1 }).addTo(lapisanRute).bindTooltip(k.nama, { permanent: true, direction: 'top', offset: [0, -8] });
 
         const batas = lapisanRute.getLayers().length ? L.featureGroup(lapisanRute.getLayers()).getBounds() : L.latLngBounds([[k.lat, k.lng]]);
         peta.fitBounds(batas.extend([KAMPUS.lat, KAMPUS.lng]), { padding: [40, 40], maxZoom: 18 });
@@ -283,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const hemat = d.selisih_m;
         infoEl.innerHTML = kotakInfo('Garis lurus', fmtM(d.garis_lurus_m))
             + kotakInfo('Rute OSM', fmtM(d.rute_osm_m))
-            + kotakInfo('OSM + survei', fmtM(d.rute_survei_m), 'text-[#2563eb]')
+            + kotakInfo('OSM + survei', fmtM(d.rute_survei_m), 'text-[#B8694C]')
             + kotakInfo('Lebih pendek', hemat ? fmtM(hemat) : 'Sama', hemat ? 'text-emerald-600' : 'text-slate-500');
     }
 
@@ -295,6 +349,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // ---------- Isi tabel bertahap (3 kos sekaligus) ----------
     const statusEl = document.getElementById('status-tabel');
+    const hematEl = document.getElementById('ringkas-hemat');
+    let jumlahHemat = 0;
     const antrean = Object.keys(KOS);
     const total = antrean.length;
     let selesai = 0;
@@ -315,6 +371,7 @@ document.addEventListener('DOMContentLoaded', function () {
             td.classList.remove('text-slate-400');
             if (kolom === 'selisih_m' && d.selisih_m > 0) td.classList.add('font-bold', 'text-emerald-600');
         });
+        if (d.selisih_m > 0) jumlahHemat++;
     }
 
     async function pekerja() {
@@ -328,8 +385,10 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             selesai++;
             statusEl.textContent = selesai < total ? `Menghitung rute ${selesai}/${total}...` : '';
+            hematEl.textContent = selesai < total ? `${jumlahHemat}...` : jumlahHemat;
         }
     }
+    if (!total) hematEl.textContent = '0';
     if (total) {
         statusEl.textContent = `Menghitung rute 0/${total}...`;
         for (let i = 0; i < Math.min(3, total); i++) pekerja();
