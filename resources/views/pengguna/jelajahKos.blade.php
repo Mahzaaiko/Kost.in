@@ -1440,6 +1440,22 @@
         }
 
         // ---------- Tampilkan Detail Kos (Desktop Panel Kanan + Mobile Sheet Detail) ----------
+        function isiTeleponWa(el, telepon) {
+            el.textContent = '';
+            const digit = (telepon || '').replace(/\D/g, '');
+            if (!digit) { el.textContent = '-'; return; }
+            let nomor = digit;
+            if (nomor.startsWith('0')) nomor = '62' + nomor.slice(1);
+            else if (nomor.startsWith('8')) nomor = '62' + nomor;
+            const a = document.createElement('a');
+            a.href = 'https://wa.me/' + nomor;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            a.className = 'text-emerald-700 underline underline-offset-2 hover:text-emerald-800';
+            a.textContent = telepon;
+            el.appendChild(a);
+        }
+
         function tampilkanDetail() {
             const k = cariKos(state.terpilih);
             $('detail').classList.toggle('hidden', !k);
@@ -1486,7 +1502,7 @@
             $('d-fasilitas').innerHTML = fasilitasHtml;
             $('d-tipe-teks').textContent = 'Kos ' + k.tipe;
             $('d-periode').textContent = k.periode || '-';
-            $('d-telepon').textContent = k.telepon || '-';
+            isiTeleponWa($('d-telepon'), k.telepon);
 
             // Isi Mobile
             $('m-d-nama').textContent = k.nama;
@@ -1501,7 +1517,7 @@
             $('m-d-fasilitas').innerHTML = fasilitasHtml;
             $('m-d-tipe-teks').textContent = 'Kos ' + k.tipe;
             $('m-d-periode').textContent = k.periode || '-';
-            $('m-d-telepon').textContent = k.telepon || '-';
+            isiTeleponWa($('m-d-telepon'), k.telepon);
 
             updateTombolRute();
             catatDilihat(k.id);
